@@ -15,6 +15,7 @@ sseulmo-links/
 │   ├── favicon-64.png
 │   ├── side-table.jpg     # 360도 회전 높이·각도 조절 사이드테이블 (원본 downloads/sourcing_hidden/64821911.jpg)
 │   ├── humidifier-v19.jpg  # 볼케이노 불멍 가습기 V19 (원본 downloads/sourcing/31411257.jpg)
+│   ├── sink-rack.jpg       # 싱크대 하부장 4단 정리대 (원본 티스토리_3호글_싱크대정리대_2026-12-23/01_싱크대하부장_4단정리대_실사.jpg)
 │   ├── frost-cover.jpg     # 차량용 자석 성에 방지 커버 대형 (원본 32503505.jpg)
 │   ├── snow-brush.jpg      # 차량용 360도 스노우 브러시 (원본 70596304.jpg)
 │   └── og.jpg              # 카카오톡/유튜브 공유 미리보기 (1200×630)
@@ -39,7 +40,7 @@ sseulmo-links/
 
 ## 상품 번호 배지 · 실시간 검색 (2026-12-23)
 
-- 각 상품 카드 제목 앞에 `1번`~`4번` 번호 배지(`.num`)를 표시해 쇼츠/릴스의 "프로필 링크 N번" 안내와 맞춘다. (사진 위에 올리지 않아 상품 사진에 박힌 문구를 가리지 않는다.)
+- 각 상품 카드 제목 앞에 `1번`~`5번` 번호 배지(`.num`)를 표시해 쇼츠/릴스의 "프로필 링크 N번" 안내와 맞춘다. (사진 위에 올리지 않아 상품 사진에 박힌 문구를 가리지 않는다.)
 - 상품 목록 상단 검색창(`#product-search`)에서 `1` · `01` · `1번` 같은 번호는 해당 번호의 상품만 정확히 필터링하고(번호가 있는 경우 다른 번호·여러 자리 수와 섞이지 않음), `가습기` 같은 상품명은 제목·설명에서 찾는다. 없는 번호(`360` 등)는 상품명 안의 숫자로 다시 찾는다. 검색어를 지우면 전체 목록이 다시 보인다.
 - 검색 스크립트는 `index.html` 하단 인라인 `<script>`에 있으며, 새 상품 추가 시 `article.card`에 `data-num="5"`처럼 번호만 붙이면 자동으로 검색 대상이 된다.
 
@@ -52,14 +53,15 @@ sseulmo-links/
 3. `git -C workspace/sseulmo-links add -A && git commit -m "상품 추가: ..." && git push`
    → 1분 내 GitHub Pages에 자동 반영.
 
-## 현재 등록 상품 (2026-12-23 18:10 기준)
+## 현재 등록 상품 (2026-12-24 04:35 기준)
 
-| 상품 | 쿠폰 적용가 | 쿠팡 링크 |
-|---|---|---|
-| 360도 회전 높이·각도 조절 사이드테이블 | 22,900원 | https://www.coupang.com/vp/products/9884253840?vendorItemId=96516712024 |
-| 볼케이노 불멍 가습기 V19 | 30,500원 | https://www.coupang.com/vp/products/9772182819?vendorItemId=96513187636 |
-| 차량용 자석 성에 방지 커버 대형 | 18,000원 | https://www.coupang.com/vp/products/9884069996?vendorItemId=96516053255 |
-| 차량용 360도 스노우 브러시 | 15,900원 | https://www.coupang.com/vp/products/9876134646?vendorItemId=96513225510 |
+| 번호 | 상품 | 쿠폰 적용가 | 쿠팡 링크 |
+|---|---|---|---|
+| 1 | 360도 회전 높이·각도 조절 사이드테이블 | 22,900원 | https://www.coupang.com/vp/products/9884253840?itemId=29614395078&vendorItemId=96516712024 |
+| 2 | 볼케이노 불멍 가습기 V19 | 30,500원 | https://www.coupang.com/vp/products/9884206820?itemId=29614233472&vendorItemId=96513187636 |
+| 3 | 싱크대 하부장 4단 정리대 | 25,900원 | https://www.coupang.com/vp/products/9578797384?itemId=28592107427&vendorItemId=96516750185 |
+| 4 | 차량용 자석 성에 방지 커버 대형 | 18,000원 | https://www.coupang.com/vp/products/9884069996?itemId=29613747551&vendorItemId=96516053255 |
+| 5 | 차량용 360도 스노우 브러시 | 15,900원 | https://www.coupang.com/vp/products/9884337327?itemId=29614667197&vendorItemId=96513225510 |
 
 ## 콘텐츠 링크
 
