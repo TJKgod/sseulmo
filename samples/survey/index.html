@@ -229,7 +229,8 @@ table.sheet th{
   text-align:left;white-space:nowrap;position:relative;
 }
 table.sheet th.auto,table.sheet td.auto{background:#F1F9F2}
-table.sheet th.auto::after{content:"ƒ";position:absolute;right:5px;top:5px;font-family:Georgia,serif;font-style:italic;font-size:9px;color:var(--green)}
+table.sheet th.auto{padding-right:18px}
+table.sheet th.auto::after{content:"ƒ";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:Georgia,serif;font-style:italic;font-size:11px;color:var(--green)}
 table.sheet td{
   border:1px solid var(--line-soft);padding:6px 8px;white-space:nowrap;color:var(--ink-2);font-size:11px;
 }
