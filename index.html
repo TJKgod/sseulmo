@@ -379,8 +379,49 @@ footer p{margin:0}
   apply();
 
   var tip = document.getElementById('inapp-tip');
-  if(tip && /instagram|fb_iab|fban|fbav|kakaotalk/i.test(navigator.userAgent || '')){
+  var ua = navigator.userAgent || '';
+  var isInApp = /instagram|fb_iab|fban|fbav|kakaotalk/i.test(ua);
+  var isMobile = /android|iphone|ipad|ipod/i.test(ua);
+  if(tip && isInApp){
+    tip.innerHTML = '버튼을 누르면 쿠팡 앱으로 바로 열려요. 안 열리면 오른쪽 위 <strong>⋮ → 외부 브라우저로 열기</strong>를 눌러 주세요.';
     tip.hidden = false;
+  }
+
+  if(isMobile){
+    var ctas = document.querySelectorAll('#deals a.cta');
+    ctas.forEach(function(a){
+      a.addEventListener('click', function(e){
+        var href = a.getAttribute('href') || '';
+        var m = href.match(/\/products\/(\d+)/);
+        if(!m) return;
+        e.preventDefault();
+        var pid = m[1];
+        var q = href.split('?')[1] || '';
+        var params = new URLSearchParams(q);
+        var iid = params.get('itemId') || '';
+        var vid = params.get('vendorItemId') || '';
+        var scheme = 'coupang://mlsdp?productId=' + encodeURIComponent(pid)
+          + (iid ? '&itemId=' + encodeURIComponent(iid) : '')
+          + (vid ? '&vendorItemId=' + encodeURIComponent(vid) : '')
+          + '&fallback=' + encodeURIComponent('coupang://home');
+
+        var left = false;
+        function onLeave(){ if(document.hidden) left = true; }
+        function onHide(){ left = true; }
+        document.addEventListener('visibilitychange', onLeave);
+        window.addEventListener('pagehide', onHide);
+
+        window.location.href = scheme;
+
+        setTimeout(function(){
+          document.removeEventListener('visibilitychange', onLeave);
+          window.removeEventListener('pagehide', onHide);
+          if(!left && !isInApp){
+            window.location.href = href;
+          }
+        }, 1200);
+      });
+    });
   }
 })();
 </script>
