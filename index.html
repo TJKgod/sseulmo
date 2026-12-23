@@ -207,7 +207,7 @@ footer p{margin:0}
           <span class="price">22,900<small>원</small></span>
           <span class="price-note">쿠폰 적용가</span>
         </div>
-        <a class="cta" href="https://m.coupang.com/vm/products/9884253840?itemId=29614395078&vendorItemId=96516712024" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+        <a class="cta" href="https://linki.kr/b38f257" target="_blank" rel="noopener">
           쿠팡에서 바로 보기 <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -226,7 +226,7 @@ footer p{margin:0}
           <span class="price">30,500<small>원</small></span>
           <span class="price-note">쿠폰 적용가</span>
         </div>
-        <a class="cta" href="https://m.coupang.com/vm/products/9884206820?itemId=29614233472&vendorItemId=96513187636" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+        <a class="cta" href="https://linki.kr/9f8de83" target="_blank" rel="noopener">
           쿠팡에서 바로 보기 <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -245,7 +245,7 @@ footer p{margin:0}
           <span class="price">18,000<small>원</small></span>
           <span class="price-note">쿠폰 적용가</span>
         </div>
-        <a class="cta" href="https://m.coupang.com/vm/products/9884069996?itemId=29613747551&vendorItemId=96516053255" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+        <a class="cta" href="https://linki.kr/f6efbb8" target="_blank" rel="noopener">
           쿠팡에서 바로 보기 <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -264,7 +264,7 @@ footer p{margin:0}
           <span class="price">15,900<small>원</small></span>
           <span class="price-note">쿠폰 적용가</span>
         </div>
-        <a class="cta" href="https://m.coupang.com/vm/products/9884337327?itemId=29614667197&vendorItemId=96513225510" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+        <a class="cta" href="https://linki.kr/51f256c" target="_blank" rel="noopener">
           쿠팡에서 바로 보기 <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -366,17 +366,6 @@ footer p{margin:0}
   });
   clearBtn.addEventListener('click', function(){ input.value = ''; apply(); input.focus(); });
   apply();
-
-  // 인앱 브라우저(인스타·틱톡 등) 안내 배너만 표시 (버튼 기본 동작은 유지)
-  var ua = navigator.userAgent || '';
-  var isInApp = /Instagram|FBAN|FBAV|BytedanceWebview|musical_ly|TikTok|KAKAOTALK|NAVER|Line/i.test(ua);
-  if(isInApp){
-    var notice = document.createElement('div');
-    notice.style.cssText = 'margin:0 0 14px;padding:11px 14px;border-radius:14px;background:#FFF4EC;border:1px solid #F2D2BE;color:#7D381F;font-size:12.5px;font-weight:700;line-height:1.45;text-align:center;';
-    notice.textContent = '💡 인스타 안에서는 쿠팡이 막힐 수 있어요! 우측 상단 ⋮ → [브라우저에서 열기]로 열어주세요.';
-    var deals = document.getElementById('deals');
-    if(deals) deals.insertBefore(notice, deals.children[1]);
-  }
 })();
 </script>
 </body>
