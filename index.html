@@ -120,6 +120,13 @@ h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.2}
   font-size:13.5px;font-weight:600;color:var(--muted);text-align:center;letter-spacing:-.2px;
 }
 .search-empty[hidden]{display:none}
+.inapp-tip{
+  margin:0 0 14px;padding:12px 14px;border-radius:14px;
+  background:#FFF5EE;border:1px solid #F2D1C0;color:#6E331D;
+  font-size:13px;font-weight:600;line-height:1.5;letter-spacing:-.2px;
+}
+.inapp-tip strong{font-weight:800;color:var(--accent-dark)}
+.inapp-tip[hidden]{display:none}
 .body{padding:14px 4px 0}
 .body h3{margin:0 0 3px;font-size:17px;font-weight:800;letter-spacing:-.4px;line-height:1.32;display:flex;align-items:center;gap:9px}
 .body h3 .num{font-weight:800}
@@ -194,6 +201,10 @@ footer p{margin:0}
       <p id="search-empty" class="search-empty" role="status" aria-live="polite" hidden></p>
     </div>
 
+    <div id="inapp-tip" class="inapp-tip" hidden>
+      인스타 앱 안에서는 쿠팡 페이지가 막힐 수 있어요. 오른쪽 위 <strong>⋮ → 외부 브라우저로 열기</strong>를 누르면 바로 열려요!
+    </div>
+
     <!-- 상품 1 -->
     <article class="card" data-num="1">
       <div class="thumb">
@@ -207,7 +218,7 @@ footer p{margin:0}
           <span class="price">22,900<small>원</small></span>
           <span class="price-note">쿠폰 적용가</span>
         </div>
-        <a class="cta" href="https://linki.kr/b38f257" target="_blank" rel="noopener">
+        <a class="cta" href="https://m.coupang.com/vm/products/9884253840?itemId=29614395078&vendorItemId=96516712024" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
           쿠팡에서 바로 보기 <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -226,7 +237,7 @@ footer p{margin:0}
           <span class="price">30,500<small>원</small></span>
           <span class="price-note">쿠폰 적용가</span>
         </div>
-        <a class="cta" href="https://linki.kr/9f8de83" target="_blank" rel="noopener">
+        <a class="cta" href="https://m.coupang.com/vm/products/9884206820?itemId=29614233472&vendorItemId=96513187636" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
           쿠팡에서 바로 보기 <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -245,7 +256,7 @@ footer p{margin:0}
           <span class="price">18,000<small>원</small></span>
           <span class="price-note">쿠폰 적용가</span>
         </div>
-        <a class="cta" href="https://linki.kr/f6efbb8" target="_blank" rel="noopener">
+        <a class="cta" href="https://m.coupang.com/vm/products/9884069996?itemId=29613747551&vendorItemId=96516053255" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
           쿠팡에서 바로 보기 <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -264,7 +275,7 @@ footer p{margin:0}
           <span class="price">15,900<small>원</small></span>
           <span class="price-note">쿠폰 적용가</span>
         </div>
-        <a class="cta" href="https://linki.kr/51f256c" target="_blank" rel="noopener">
+        <a class="cta" href="https://m.coupang.com/vm/products/9884337327?itemId=29614667197&vendorItemId=96513225510" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
           쿠팡에서 바로 보기 <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -366,6 +377,11 @@ footer p{margin:0}
   });
   clearBtn.addEventListener('click', function(){ input.value = ''; apply(); input.focus(); });
   apply();
+
+  var tip = document.getElementById('inapp-tip');
+  if(tip && /instagram|fb_iab|fban|fbav|kakaotalk/i.test(navigator.userAgent || '')){
+    tip.hidden = false;
+  }
 })();
 </script>
 </body>
