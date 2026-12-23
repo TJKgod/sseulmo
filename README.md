@@ -18,9 +18,18 @@ sseulmo-links/
 │   ├── frost-cover.jpg     # 차량용 자석 성에 방지 커버 대형 (원본 32503505.jpg)
 │   ├── snow-brush.jpg      # 차량용 360도 스노우 브러시 (원본 70596304.jpg)
 │   └── og.jpg              # 카카오톡/유튜브 공유 미리보기 (1200×630)
+├── samples/                # TJK스튜디오 웹페이지 외주 샘플 2종 (2026-12-23 제작)
+│   ├── cafe/index.html      # 오후의 볕 (Afternoon Sun Coffee) — 카페·디저트숍 모바일 메뉴판 (크몽 #977102)
+│   └── portfolio/index.html # 김서연 · 1:1 필라테스 & 체형교정 스튜디오 — 1인 강사 소개 (크몽 #977170)
 ├── .nojekyll
 └── README.md
 ```
+
+## TJK스튜디오 라이브 샘플 (2026-12-23)
+
+- 카페·디저트숍 모바일 메뉴판 샘플: https://tjkgod.github.io/sseulmo/samples/cafe/
+- 1인 강사·프리랜서 소개 샘플: https://tjkgod.github.io/sseulmo/samples/portfolio/
+- 두 페이지 모두 단일 HTML 파일(CSS·JS·SVG 일러스트 인라인, 외부 이미지 없음)이며, 하단에 `Sample by TJK스튜디오` 배지(크몽 프로필 링크)가 붙는다.
 
 ## 새 상품/쇼츠 추가하는 방법
 
