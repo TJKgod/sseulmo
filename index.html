@@ -83,6 +83,44 @@ h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.2}
   padding:6px 11px;border-radius:999px;box-shadow:0 4px 12px rgba(196,93,58,.4);
 }
 .badge::before{content:"";width:5px;height:5px;border-radius:50%;background:#FFE1D2}
+.num{
+  position:absolute;top:10px;left:10px;display:inline-flex;align-items:baseline;justify-content:center;gap:2px;
+  min-width:48px;height:36px;padding:0 12px 0 11px;border-radius:999px;
+  background:var(--ink);color:#FFF9F2;font-size:13.5px;font-weight:800;letter-spacing:-.2px;line-height:1;
+  box-shadow:0 5px 14px rgba(30,27,24,.32);border:2px solid #FFF9F2;
+  padding-top:5px;
+}
+.num b{font-size:20px;font-weight:900;letter-spacing:-.6px;line-height:1}
+.card[hidden]{display:none}
+/* ── Search ───────────────────────────── */
+.search{margin:0 0 14px}
+.search-box{
+  display:flex;align-items:center;gap:8px;height:54px;padding:0 8px 0 16px;
+  background:var(--surface);border:1.5px solid var(--line);border-radius:16px;
+  box-shadow:0 4px 12px rgba(30,27,24,.05);
+  transition:border-color .12s ease,box-shadow .12s ease;
+}
+.search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(196,93,58,.16)}
+.search-ico{flex:none;width:20px;height:20px;color:#A39A90}
+.search-input{
+  flex:1;min-width:0;height:100%;border:0;background:transparent;outline:none;
+  font:inherit;font-size:16px;font-weight:600;color:var(--ink);letter-spacing:-.2px;
+  -webkit-appearance:none;appearance:none;
+}
+.search-input::placeholder{color:#A89F95;font-weight:500;font-size:14.5px}
+.search-input::-webkit-search-cancel-button,.search-input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.search-clear{
+  flex:none;width:38px;height:38px;border:0;border-radius:12px;background:#F3ECE4;color:#7C746B;
+  font-size:18px;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.search-clear:active{background:var(--accent-soft);color:var(--accent-dark)}
+.search-clear[hidden]{display:none}
+.search-empty{
+  margin:10px 2px 0;padding:14px 16px;background:var(--surface);border:1px dashed var(--line);border-radius:16px;
+  font-size:13.5px;font-weight:600;color:var(--muted);text-align:center;letter-spacing:-.2px;
+}
+.search-empty[hidden]{display:none}
 .body{padding:14px 4px 0}
 .body h3{margin:0 0 3px;font-size:17px;font-weight:800;letter-spacing:-.4px;line-height:1.32}
 .desc{margin:0 0 10px;font-size:13px;color:var(--muted);letter-spacing:-.1px}
@@ -141,16 +179,26 @@ footer p{margin:0}
     </nav>
   </header>
 
-  <section aria-labelledby="deal-title">
+  <section aria-labelledby="deal-title" id="deals">
     <div class="sec-head">
       <h2 id="deal-title">지금 반값 특가</h2>
       <span class="note">쿠팡 50% 쿠폰</span>
     </div>
 
+    <div class="search" role="search">
+      <div class="search-box">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="product-search" class="search-input" type="search" inputmode="search" enterkeyhint="search" placeholder="번호(예: 1, 2) 또는 상품명 검색" aria-label="상품 번호 또는 상품명 검색" aria-controls="deals" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button id="search-clear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+      <p id="search-empty" class="search-empty" role="status" aria-live="polite" hidden></p>
+    </div>
+
     <!-- 상품 1 -->
-    <article class="card">
+    <article class="card" data-num="1">
       <div class="thumb">
         <img src="assets/side-table.jpg" width="600" height="600" alt="360도 회전 높이·각도 조절 사이드테이블 — 침대·소파 옆에서 쓰는 회전형 사이드테이블" fetchpriority="high" decoding="async">
+        <span class="num" aria-label="상품 1번"><b>1</b>번</span>
         <span class="badge">50% 반값 쿠폰</span>
       </div>
       <div class="body">
@@ -167,9 +215,10 @@ footer p{margin:0}
     </article>
 
     <!-- 상품 2 -->
-    <article class="card">
+    <article class="card" data-num="2">
       <div class="thumb">
         <img src="assets/humidifier-v19.jpg" width="760" height="760" alt="볼케이노 불멍 가습기 V19 — 화산 불멍 무드등 가습기" loading="lazy" decoding="async">
+        <span class="num" aria-label="상품 2번"><b>2</b>번</span>
         <span class="badge">50% 반값 쿠폰</span>
       </div>
       <div class="body">
@@ -186,9 +235,10 @@ footer p{margin:0}
     </article>
 
     <!-- 상품 3 -->
-    <article class="card">
+    <article class="card" data-num="3">
       <div class="thumb">
         <img src="assets/frost-cover.jpg" width="700" height="700" alt="차량용 자석 성에 방지 커버 대형 — 앞유리에 자석으로 고정하는 성에 커버" loading="lazy" decoding="async">
+        <span class="num" aria-label="상품 3번"><b>3</b>번</span>
         <span class="badge">50% 반값 쿠폰</span>
       </div>
       <div class="body">
@@ -205,9 +255,10 @@ footer p{margin:0}
     </article>
 
     <!-- 상품 4 -->
-    <article class="card">
+    <article class="card" data-num="4">
       <div class="thumb">
         <img src="assets/snow-brush.jpg" width="760" height="760" alt="차량용 360도 스노우 브러시 — 눈 덮인 앞유리를 밀어내는 회전형 제설 브러시" loading="lazy" decoding="async">
+        <span class="num" aria-label="상품 4번"><b>4</b>번</span>
         <span class="badge">50% 반값 쿠폰</span>
       </div>
       <div class="body">
@@ -252,5 +303,70 @@ footer p{margin:0}
   </footer>
 
 </main>
+<script>
+(function(){
+  var input = document.getElementById('product-search');
+  var clearBtn = document.getElementById('search-clear');
+  var emptyMsg = document.getElementById('search-empty');
+  if(!input) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#deals article.card'));
+  var NUM_TOKEN = /^0*(\d+)\s*번?$/;
+
+  cards.forEach(function(card){
+    var num = String(card.getAttribute('data-num') || '');
+    var title = card.querySelector('h3');
+    var desc = card.querySelector('.desc');
+    var price = card.querySelector('.price');
+    var pad = num.length < 2 ? '0' + num : num;
+    card._num = parseInt(num, 10);
+    card._text = [title ? title.textContent : '', desc ? desc.textContent : '', price ? price.textContent : '', price ? price.textContent.replace(/[^0-9]/g, '') : '']
+      .join(' ').toLowerCase().replace(/\s+/g, ' ').trim();
+    card._numLabel = num + '번 ' + pad + '번 ' + num + ' ' + pad;
+  });
+
+  function normalize(v){ return (v || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+
+  function isVisible(card, raw){
+    if(!raw) return true;
+    var tokens = raw.split(' ');
+    for(var i = 0; i < tokens.length; i++){
+      var t = tokens[i];
+      var m = t.match(NUM_TOKEN);
+      if(m){
+        if(card._num !== parseInt(m[1], 10)) return false;
+      } else {
+        if(card._text.indexOf(t) === -1 && card._numLabel.indexOf(t) === -1) return false;
+      }
+    }
+    return true;
+  }
+
+  function apply(){
+    var raw = normalize(input.value);
+    var shown = 0;
+    cards.forEach(function(card){
+      var ok = isVisible(card, raw);
+      card.hidden = !ok;
+      if(ok) shown++;
+    });
+    clearBtn.hidden = input.value.length === 0;
+    if(raw && shown === 0){
+      var nums = cards.map(function(c){ return (c._num < 10 ? '0' + c._num : c._num) + '번'; }).join(' · ');
+      emptyMsg.textContent = '해당 번호·이름의 상품이 없어요. 번호(' + nums + ')나 상품명으로 다시 찾아보세요.';
+      emptyMsg.hidden = false;
+    } else {
+      emptyMsg.hidden = true;
+      emptyMsg.textContent = '';
+    }
+  }
+
+  input.addEventListener('input', apply);
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && input.value){ input.value = ''; apply(); }
+  });
+  clearBtn.addEventListener('click', function(){ input.value = ''; apply(); input.focus(); });
+  apply();
+})();
+</script>
 </body>
 </html>
