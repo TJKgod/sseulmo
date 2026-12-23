@@ -626,7 +626,7 @@ table.sheet td.wrap{white-space:normal;min-width:150px;max-width:220px;line-heig
         </div>
       </div>
 
-      <p class="ad-note">※ 위 응답 7건은 샘플 데이터입니다. 설문 화면에서 제출하시면 이 시트와 차트에 방금 응답이 바로 반영됩니다.<br>실제 제작 시에는 고객님의 구글 계정에 실제 폼·시트를 만들어 드립니다.</p>
+      <p class="ad-note">※ 기본 응답 7건은 샘플 데이터입니다. 설문 화면에서 제출하시면 이 시트와 차트에 방금 응답이 바로 반영됩니다.<br>실제 제작 시에는 고객님의 구글 계정에 실제 폼·시트를 만들어 드립니다.</p>
     </div>
   </section>
 
@@ -833,14 +833,31 @@ table.sheet td.wrap{white-space:normal;min-width:150px;max-width:220px;line-heig
     if(vals.length < 5) return null;
     return vals.reduce(function(a,b){return a+b;},0)/vals.length;
   }
+  function refreshErrors(){
+    var purpose = form.querySelector('input[name="purpose"]:checked');
+    if(purpose) markErr("q1", false);
+    if(document.getElementById("menuSelect").value) markErr("q2", false);
+    var gridOk = true;
+    for(var i=0;i<5;i++){ if(!form.querySelector('input[name="s' + i + '"]:checked')) gridOk = false; }
+    if(gridOk) markErr("q3", false);
+    var npsEl = form.querySelector('input[name="nps"]:checked');
+    if(npsEl) markErr("q5", false);
+    var consent = document.getElementById("consentCheck").checked;
+    if(consent){ document.getElementById("footBox").style.outline = ""; }
+    if(purpose && document.getElementById("menuSelect").value && gridOk && npsEl && consent){
+      document.getElementById("errBanner").classList.remove("show");
+    }
+  }
   function updateBranch(){
     var a = formAvg();
     var npsEl = form.querySelector('input[name="nps"]:checked');
     var low = (a !== null && a <= 3) || (npsEl && parseInt(npsEl.value,10) <= 6);
     q6.classList.toggle("hidden", !low);
     if(low) q6.classList.remove("hidden");
+    refreshErrors();
   }
   form.addEventListener("change", updateBranch);
+  form.addEventListener("input", refreshErrors);
 
   /* ---------- validation & submit ---------- */
   function markErr(id, on){
