@@ -118,7 +118,7 @@ h2.title{
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
   box-shadow:0 1px 0 var(--line);
 }
-.logo{display:flex;align-items:baseline;gap:10px;font-family:var(--font-serif);font-weight:700;font-size:24px;letter-spacing:-.04em}
+.logo{display:flex;align-items:baseline;gap:10px;font-family:var(--font-serif);font-weight:700;font-size:24px;letter-spacing:-.04em;white-space:nowrap;flex:none}
 .logo .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;transform:translateY(-3px)}
 .logo small{font-family:var(--font-display);font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--ink-soft)}
 .nav{display:flex;align-items:center;gap:34px}
@@ -437,6 +437,9 @@ body.nav-open{overflow:hidden}
   .reserve-actions .btn{min-height:56px}
   .footer-grid{grid-template-columns:1fr}
   .site-footer .footer-brand{grid-column:auto}
+  .site-header .bar{gap:10px}
+  .logo{font-size:21px;gap:8px}
+  .logo small{font-size:10px;letter-spacing:.1em}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

@@ -87,9 +87,10 @@ h2.title em{font-style:normal;color:var(--lime)}
 .site-header.is-scrolled{background:rgba(11,13,15,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom-color:var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:78px}
 .logo{display:flex;align-items:center;gap:11px}
+.logo>span:last-child{display:flex;flex-direction:column;line-height:1.15}
 .logo .mark{width:36px;height:36px;border-radius:10px;background:var(--lime);color:#0B0D0F;display:grid;place-items:center;font-family:var(--display);font-size:25px;letter-spacing:.02em;padding-top:3px}
-.logo b{font-family:var(--display);font-size:25px;font-weight:400;letter-spacing:.08em;line-height:1}
-.logo small{font-size:10.5px;font-weight:700;letter-spacing:.18em;color:var(--mute);margin-left:2px}
+.logo b{font-family:var(--display);font-size:25px;font-weight:400;letter-spacing:.08em;line-height:1.1;white-space:nowrap}
+.logo small{font-size:10.5px;font-weight:700;letter-spacing:.18em;color:var(--mute);margin-left:0;white-space:nowrap}
 .nav{display:flex;align-items:center;gap:24px}
 .nav a{font-size:14.5px;font-weight:600;color:var(--ink-soft);padding:6px 0;position:relative;transition:color .2s}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
@@ -124,7 +125,7 @@ h2.title em{font-style:normal;color:var(--lime)}
 .hero p.copy{color:var(--ink-soft);max-width:500px;font-size:clamp(15.5px,1.5vw,17.5px);line-height:1.85}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .hero-stats{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:42px;padding-top:28px;border-top:1px solid var(--line)}
-.hero-stats div b{display:block;font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.03em;line-height:1;color:var(--ink)}
+.hero-stats div b{display:block;font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.03em;line-height:1;color:var(--ink);white-space:nowrap}
 .hero-stats div b em{font-style:normal;color:var(--lime)}
 .hero-stats div span{display:block;margin-top:8px;font-size:12.5px;color:var(--mute);font-weight:500}
 
@@ -391,8 +392,7 @@ h2.title em{font-style:normal;color:var(--lime)}
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#about">프로필</a>
-      <a href="#about">프로필</a>
-        <a href="#why">강점</a>
+      <a href="#why">강점</a>
       <a href="#program">프로그램</a>
       <a href="#reviews">후기</a>
       <a href="#faq">FAQ</a>
