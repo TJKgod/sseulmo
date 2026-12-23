@@ -367,35 +367,15 @@ footer p{margin:0}
   clearBtn.addEventListener('click', function(){ input.value = ''; apply(); input.focus(); });
   apply();
 
-  // 인스타·틱톡 등 인앱 브라우저에서 쿠팡 앱 / 외부 브라우저로 바로 열기
+  // 인앱 브라우저(인스타·틱톡 등) 안내 배너만 표시 (버튼 기본 동작은 유지)
   var ua = navigator.userAgent || '';
   var isInApp = /Instagram|FBAN|FBAV|BytedanceWebview|musical_ly|TikTok|KAKAOTALK|NAVER|Line/i.test(ua);
-  var isAndroid = /Android/i.test(ua);
-  var isIOS = /iPhone|iPad|iPod/i.test(ua);
-
   if(isInApp){
-    var ctas = document.querySelectorAll('#deals a.cta');
-    ctas.forEach(function(a){
-      a.removeAttribute('target');
-      a.addEventListener('click', function(e){
-        var href = a.getAttribute('href') || '';
-        var m = href.match(/\/products\/(\d+)\?itemId=(\d+)&vendorItemId=(\d+)/);
-        if(!m) return;
-        var pid = m[1], iid = m[2], vid = m[3];
-        if(isAndroid){
-          e.preventDefault();
-          var intentUrl = 'intent://m.coupang.com/vm/products/' + pid + '?itemId=' + iid + '&vendorItemId=' + vid +
-            '#Intent;scheme=https;package=com.coupang.mobile;S.browser_fallback_url=' + encodeURIComponent(href) + ';end';
-          window.location.href = intentUrl;
-        } else if(isIOS){
-          e.preventDefault();
-          var appUrl = 'coupang://product?productId=' + pid + '&itemId=' + iid + '&vendorItemId=' + vid;
-          var fallbackTimer = setTimeout(function(){ window.location.href = href; }, 1200);
-          window.addEventListener('pagehide', function(){ clearTimeout(fallbackTimer); }, {once: true});
-          window.location.href = appUrl;
-        }
-      });
-    });
+    var notice = document.createElement('div');
+    notice.style.cssText = 'margin:0 0 14px;padding:11px 14px;border-radius:14px;background:#FFF4EC;border:1px solid #F2D2BE;color:#7D381F;font-size:12.5px;font-weight:700;line-height:1.45;text-align:center;';
+    notice.textContent = '💡 인스타 안에서는 쿠팡이 막힐 수 있어요! 우측 상단 ⋮ → [브라우저에서 열기]로 열어주세요.';
+    var deals = document.getElementById('deals');
+    if(deals) deals.insertBefore(notice, deals.children[1]);
   }
 })();
 </script>
