@@ -220,19 +220,21 @@ select.sel:focus{border-color:var(--purple);border-bottom-width:3px}
   box-shadow:0 2px 10px rgba(60,64,67,.1);
 }
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table.sheet{border-collapse:collapse;width:100%;min-width:960px;font-size:11px}
+.table-scroll::-webkit-scrollbar{height:6px}
+.table-scroll::-webkit-scrollbar-thumb{background:#DADCE0;border-radius:3px}
+table.sheet{border-collapse:collapse;width:100%;min-width:900px;font-size:10.5px}
 table.sheet th.col-letter{
   background:#F8F9FA;color:var(--muted);font-weight:500;font-size:10px;padding:4px 0;border:1px solid var(--line-soft);text-align:center;font-family:var(--mono);
 }
 table.sheet th{
-  background:#F8F9FA;border:1px solid var(--line-soft);padding:7px 8px;font-weight:600;font-size:10.5px;color:var(--ink-2);
+  background:#F8F9FA;border:1px solid var(--line-soft);padding:6px 6px;font-weight:600;font-size:10px;color:var(--ink-2);
   text-align:left;white-space:nowrap;position:relative;
 }
 table.sheet th.auto,table.sheet td.auto{background:#F1F9F2}
 table.sheet th.auto{padding-right:18px}
 table.sheet th.auto::after{content:"ƒ";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:Georgia,serif;font-style:italic;font-size:11px;color:var(--green)}
 table.sheet td{
-  border:1px solid var(--line-soft);padding:6px 8px;white-space:nowrap;color:var(--ink-2);font-size:11px;
+  border:1px solid var(--line-soft);padding:5px 6px;white-space:nowrap;color:var(--ink-2);font-size:10.5px;
 }
 table.sheet td.num,table.sheet th.num{text-align:center}
 table.sheet td.mono{font-family:var(--mono);font-size:10.5px}
@@ -244,7 +246,7 @@ table.sheet td .flag{display:inline-block;font-size:9px;font-weight:700;color:#B
 table.sheet td .nps-good{color:var(--green-dark);font-weight:700}
 table.sheet td .nps-bad{color:#B3261E;font-weight:700}
 table.sheet .rowno{background:#F8F9FA;color:var(--muted);text-align:center;width:26px;font-family:var(--mono);font-size:10px}
-table.sheet td.wrap{white-space:normal;min-width:150px;max-width:220px;line-height:1.5}
+table.sheet td.wrap{white-space:normal;min-width:130px;max-width:200px;line-height:1.5}
 .toolbar{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line-soft);background:#fff;flex-wrap:wrap}
 .toolbar .tb-title{font-size:11.5px;font-weight:600;color:var(--ink-2)}
 .toolbar label{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;margin-left:auto;cursor:pointer}
