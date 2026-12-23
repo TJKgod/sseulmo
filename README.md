@@ -13,6 +13,7 @@ sseulmo-links/
 │   ├── logo.png            # 채널 프로필 아이콘 (192px)
 │   ├── apple-touch-icon.png
 │   ├── favicon-64.png
+│   ├── side-table.jpg     # 360도 회전 높이·각도 조절 사이드테이블 (원본 downloads/sourcing_hidden/64821911.jpg)
 │   ├── humidifier-v19.jpg  # 볼케이노 불멍 가습기 V19 (원본 downloads/sourcing/31411257.jpg)
 │   ├── frost-cover.jpg     # 차량용 자석 성에 방지 커버 대형 (원본 32503505.jpg)
 │   ├── snow-brush.jpg      # 차량용 360도 스노우 브러시 (원본 70596304.jpg)
@@ -30,13 +31,14 @@ sseulmo-links/
 3. `git -C workspace/sseulmo-links add -A && git commit -m "상품 추가: ..." && git push`
    → 1분 내 GitHub Pages에 자동 반영.
 
-## 현재 등록 상품 (2026-12-23 기준)
+## 현재 등록 상품 (2026-12-23 18:10 기준)
 
 | 상품 | 쿠폰 적용가 | 쿠팡 링크 |
 |---|---|---|
-| 볼케이노 불멍 가습기 V19 | 28,400원 | https://www.coupang.com/vp/products/9772182819?vendorItemId=96513187636 |
-| 차량용 자석 성에 방지 커버 대형 | 14,500원 | https://www.coupang.com/vp/products/9884069996?vendorItemId=96516053255 |
-| 차량용 360도 스노우 브러시 | 12,000원 | https://www.coupang.com/vp/products/9876134646?vendorItemId=96513225510 |
+| 360도 회전 높이·각도 조절 사이드테이블 | 22,900원 | https://www.coupang.com/vp/products/9884253840?vendorItemId=96516712024 |
+| 볼케이노 불멍 가습기 V19 | 30,500원 | https://www.coupang.com/vp/products/9772182819?vendorItemId=96513187636 |
+| 차량용 자석 성에 방지 커버 대형 | 18,000원 | https://www.coupang.com/vp/products/9884069996?vendorItemId=96516053255 |
+| 차량용 360도 스노우 브러시 | 15,900원 | https://www.coupang.com/vp/products/9876134646?vendorItemId=96513225510 |
 
 ## 콘텐츠 링크
 
