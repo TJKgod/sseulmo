@@ -366,6 +366,37 @@ footer p{margin:0}
   });
   clearBtn.addEventListener('click', function(){ input.value = ''; apply(); input.focus(); });
   apply();
+
+  // 인스타·틱톡 등 인앱 브라우저에서 쿠팡 앱 / 외부 브라우저로 바로 열기
+  var ua = navigator.userAgent || '';
+  var isInApp = /Instagram|FBAN|FBAV|BytedanceWebview|musical_ly|TikTok|KAKAOTALK|NAVER|Line/i.test(ua);
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+  if(isInApp){
+    var ctas = document.querySelectorAll('#deals a.cta');
+    ctas.forEach(function(a){
+      a.removeAttribute('target');
+      a.addEventListener('click', function(e){
+        var href = a.getAttribute('href') || '';
+        var m = href.match(/\/products\/(\d+)\?itemId=(\d+)&vendorItemId=(\d+)/);
+        if(!m) return;
+        var pid = m[1], iid = m[2], vid = m[3];
+        if(isAndroid){
+          e.preventDefault();
+          var intentUrl = 'intent://m.coupang.com/vm/products/' + pid + '?itemId=' + iid + '&vendorItemId=' + vid +
+            '#Intent;scheme=https;package=com.coupang.mobile;S.browser_fallback_url=' + encodeURIComponent(href) + ';end';
+          window.location.href = intentUrl;
+        } else if(isIOS){
+          e.preventDefault();
+          var appUrl = 'coupang://product?productId=' + pid + '&itemId=' + iid + '&vendorItemId=' + vid;
+          var fallbackTimer = setTimeout(function(){ window.location.href = href; }, 1200);
+          window.addEventListener('pagehide', function(){ clearTimeout(fallbackTimer); }, {once: true});
+          window.location.href = appUrl;
+        }
+      });
+    });
+  }
 })();
 </script>
 </body>
