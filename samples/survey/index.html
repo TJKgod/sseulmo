@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>구글 폼 설문 + 응답 시트 자동 집계 — 샘플 | TJK스튜디오</title>
+<meta name="description" content="구글 폼으로 만든 고객 만족도 설문과, 응답이 구글 시트에 자동으로 쌓이고 집계되는 화면을 재현한 샘플입니다.">
+<meta name="theme-color" content="#673AB7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23673AB7'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E2%9C%93%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --purple:#673AB7;
+  --purple-dark:#5E35B1;
+  --purple-soft:#EDE7F6;
+  --purple-bg:#F0EBF8;
+  --green:#188038;
+  --green-dark:#0F6B2E;
+  --green-soft:#E6F4EA;
+  --red:#D93025;
+  --red-soft:#FDECEA;
+  --ink:#202124;
+  --ink-2:#3C4043;
+  --muted:#5F6368;
+  --line:#DADCE0;
+  --line-soft:#E8EAED;
+  --card:#FFFFFF;
+  --sans:'Noto Sans KR','Roboto','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --mono:'Roboto Mono','Noto Sans Mono',monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--purple-bg);line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+button{font-family:inherit;cursor:pointer}
+svg{display:block}
+.hidden{display:none!important}
+
+/* ===== top bar ===== */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:linear-gradient(100deg,#5E35B1 0%, #6F42C1 55%, #7C4DFF 100%);
+  color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  box-shadow:0 2px 12px rgba(60,30,120,.25);
+}
+.topbar .brand{display:flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.02em}
+.topbar .brand .mark{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:14px}
+.topbar .brand b{font-weight:700}
+.topbar .brand span{opacity:.78}
+.mode-tabs{display:flex;background:rgba(255,255,255,.16);border-radius:999px;padding:4px;gap:2px}
+.mode-tabs button{
+  border:0;background:transparent;color:rgba(255,255,255,.85);font-size:12px;font-weight:500;
+  padding:7px 15px;border-radius:999px;letter-spacing:.02em;white-space:nowrap;transition:.2s;
+}
+.mode-tabs button.on{background:#fff;color:var(--purple-dark);font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+
+.shell{max-width:1080px;margin:0 auto;padding:0 0 70px}
+.sample-note{
+  max-width:720px;margin:16px auto 0;padding:9px 16px;border-radius:10px;
+  background:rgba(103,58,183,.08);border:1px solid rgba(103,58,183,.22);
+  font-size:11.5px;color:#5B3D9C;text-align:center;letter-spacing:.01em;
+}
+
+/* ============ SURVEY VIEW ============ */
+.view{display:none}
+.view.on{display:block}
+.survey-wrap{max-width:720px;margin:18px auto 0;padding:0 14px}
+.fcard{
+  background:var(--card);border-radius:16px;box-shadow:0 1px 4px rgba(60,64,67,.14);
+  margin-bottom:12px;overflow:hidden;
+}
+.fhead{padding:24px 24px 20px;border-top:10px solid var(--purple);position:relative}
+.fhead .tiny{font-size:10.5px;letter-spacing:.12em;color:var(--purple);font-weight:700;margin:0 0 8px}
+.fhead h1{font-size:25px;font-weight:700;margin:0 0 8px;letter-spacing:-.01em;line-height:1.35}
+.fhead p{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.75}
+.fhead .reqline{font-size:11.5px;color:var(--red);margin:0;border-top:1px solid var(--line-soft);padding-top:12px}
+.fhead .reqline b{font-weight:600}
+
+.q{
+  background:var(--card);border-radius:16px;box-shadow:0 1px 4px rgba(60,64,67,.14);
+  padding:20px 24px 18px;margin-bottom:12px;position:relative;border-left:4px solid transparent;
+}
+.q.err{border-left-color:var(--red)}
+.q .q-top{display:flex;gap:6px;align-items:flex-start}
+.q .q-title{font-size:15px;font-weight:600;margin:0 0 2px;line-height:1.5;letter-spacing:-.01em}
+.q .req{color:var(--red);font-weight:700;margin-left:2px}
+.q .q-desc{font-size:12px;color:var(--muted);margin:2px 0 12px;line-height:1.65}
+.q .q-err{display:none;font-size:11.5px;color:var(--red);margin:8px 0 0;align-items:center;gap:5px}
+.q.err .q-err{display:flex}
+.opts{display:flex;flex-direction:column;gap:2px}
+.opt{display:flex;align-items:center;gap:11px;padding:7px 6px;font-size:13.5px;color:var(--ink-2);cursor:pointer;border-radius:8px}
+.opt:hover{background:#F8F5FD}
+.opt input{width:18px;height:18px;accent-color:var(--purple);margin:0;flex:none;cursor:pointer}
+.opt small{color:var(--muted);font-size:11.5px;margin-left:4px}
+select.sel{
+  width:100%;max-width:340px;border:1px solid var(--line);border-bottom:2px solid #9E9E9E;border-radius:6px;
+  padding:11px 34px 11px 13px;font-size:13.5px;font-family:inherit;color:var(--ink);background:#fff;outline:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%235F6368' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;
+}
+select.sel:focus{border-color:var(--purple);border-bottom-width:3px}
+.num-input{display:flex;align-items:center;gap:8px;max-width:220px}
+.num-input input{
+  width:140px;border:1px solid var(--line);border-bottom:2px solid #9E9E9E;border-radius:6px;
+  padding:10px 12px;font-size:14px;font-family:inherit;outline:none;
+}
+.num-input input:focus{border-color:var(--purple);border-bottom-width:3px}
+.num-input span{font-size:13px;color:var(--muted)}
+
+/* 5-point grid */
+.grid-scale{overflow-x:auto}
+.gs{border-collapse:collapse;width:100%;min-width:300px}
+.gs th{font-size:10.5px;color:var(--muted);font-weight:500;text-align:center;padding:0 0 7px;line-height:1.35}
+.gs th:first-child{text-align:left;padding-left:0;width:74px}
+.gs td{padding:5px 0;text-align:center;font-size:12.5px;color:var(--ink-2)}
+.gs td:first-child{text-align:left;padding-left:0;font-weight:500}
+.gs input{width:19px;height:19px;accent-color:var(--purple);margin:0;cursor:pointer}
+.gs tr + tr td{border-top:1px solid #F1F3F4}
+
+/* NPS 0-10 */
+.nps-scale{display:flex;gap:5px;flex-wrap:wrap;padding-top:2px}
+.nps-scale label{flex:1;min-width:30px;position:relative;display:block}
+.nps-scale input{position:absolute;opacity:0;inset:0}
+.nps-scale span{
+  display:grid;place-items:center;height:38px;border-radius:9px;border:1px solid var(--line);
+  font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink-2);background:#fff;transition:.15s;cursor:pointer;
+}
+.nps-scale label:hover span{border-color:#B39DDB;background:#F8F5FD}
+.nps-scale input:checked + span{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 4px 10px rgba(103,58,183,.3)}
+.nps-ends{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:6px}
+
+/* conditional tag */
+.branch-tag{
+  position:absolute;top:-9px;left:18px;background:#FFF3E0;border:1px solid #FFCC80;color:#B26A00;
+  font-size:9.5px;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:99px;
+}
+.cond-banner{
+  font-size:11px;color:#B26A00;background:#FFF8EC;border:1px dashed #FFCC80;border-radius:8px;
+  padding:7px 10px;margin:0 0 10px;
+}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+
+/* consent + submit */
+.foot{background:var(--card);border-radius:16px;box-shadow:0 1px 4px rgba(60,64,67,.14);padding:18px 24px 22px;margin-bottom:12px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--ink-2);line-height:1.6;cursor:pointer}
+.consent input{width:18px;height:18px;accent-color:var(--purple);margin-top:2px;flex:none}
+.actions{display:flex;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+.btn{
+  border:0;border-radius:8px;padding:11px 24px;font-size:13.5px;font-weight:600;letter-spacing:.02em;transition:.18s;
+}
+.btn.primary{background:var(--purple);color:#fff;box-shadow:0 4px 12px rgba(103,58,183,.28)}
+.btn.primary:hover{background:var(--purple-dark)}
+.btn.ghost{background:transparent;color:var(--purple);font-weight:500}
+.btn.ghost:hover{background:#F6F1FC}
+.form-foot-note{font-size:10.5px;color:var(--muted);margin:14px 2px 0;line-height:1.65}
+.err-banner{
+  display:none;background:var(--red-soft);border:1px solid #F5C2BD;color:#B3261E;border-radius:10px;
+  padding:10px 14px;font-size:12px;margin:0 0 12px;font-weight:500;
+}
+.err-banner.show{display:block}
+
+/* success */
+.success{
+  background:var(--card);border-radius:16px;box-shadow:0 1px 4px rgba(60,64,67,.14);
+  padding:44px 26px 34px;text-align:center;margin-bottom:12px;
+}
+.success .check{
+  width:74px;height:74px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;margin:0 auto 20px;
+  animation:popIn .45s cubic-bezier(.2,.8,.3,1.2);
+}
+@keyframes popIn{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.success .check svg{width:36px;height:36px;stroke:var(--green);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.success h2{font-size:22px;margin:0 0 8px;font-weight:700}
+.success p{font-size:13px;color:var(--muted);margin:0 0 6px;line-height:1.75}
+.success .pipeline{
+  display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:22px 0 24px;
+}
+.success .pipeline span{
+  font-size:11.5px;background:#F1F3F4;border-radius:99px;padding:6px 12px;color:var(--ink-2);font-weight:500;
+}
+.success .pipeline span.hl{background:var(--green-soft);color:var(--green-dark)}
+.success .pipeline i{font-style:normal;color:#BDBDBD;font-size:11px}
+.success .link-btn{
+  display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:11px 20px;font-size:12.5px;font-weight:600;color:var(--purple-dark);
+}
+.success .link-btn:hover{background:var(--purple-soft)}
+
+/* ============ ADMIN VIEW ============ */
+.admin-wrap{max-width:1040px;margin:18px auto 0;padding:0 14px}
+.ad-head{
+  background:#fff;border-radius:14px 14px 0 0;border:1px solid var(--line);border-bottom:0;
+  padding:14px 18px 10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.ad-head .sheet-ic{
+  width:36px;height:36px;border-radius:8px;background:var(--green);display:grid;place-items:center;flex:none;
+}
+.ad-head .sheet-ic svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2}
+.ad-head .t h2{font-size:15px;margin:0;font-weight:700}
+.ad-head .t p{font-size:10.5px;color:var(--muted);margin:1px 0 0}
+.ad-head .badges{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.chip{
+  display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;letter-spacing:.02em;
+  padding:4px 9px;border-radius:99px;background:#F1F3F4;color:var(--ink-2);white-space:nowrap;
+}
+.chip.green{background:var(--green-soft);color:var(--green-dark)}
+.chip.purple{background:var(--purple-soft);color:var(--purple-dark)}
+.chip.red{background:var(--red-soft);color:#B3261E}
+.formula-bar{
+  background:#fff;border:1px solid var(--line);border-bottom:0;padding:7px 14px;
+  display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;color:var(--ink-2);
+}
+.formula-bar .fx{font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:13px}
+.formula-bar .cellref{font-weight:600;color:var(--ink);min-width:34px}
+.formula-bar code{background:#F8F9FA;border:1px solid var(--line-soft);border-radius:5px;padding:3px 8px;font-family:var(--mono);font-size:11px;color:var(--green-dark)}
+
+.sheet-wrap{
+  background:#fff;border:1px solid var(--line);border-radius:0 0 14px 14px;overflow:hidden;
+  box-shadow:0 2px 10px rgba(60,64,67,.1);
+}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.sheet{border-collapse:collapse;width:100%;min-width:960px;font-size:11px}
+table.sheet th.col-letter{
+  background:#F8F9FA;color:var(--muted);font-weight:500;font-size:10px;padding:4px 0;border:1px solid var(--line-soft);text-align:center;font-family:var(--mono);
+}
+table.sheet th{
+  background:#F8F9FA;border:1px solid var(--line-soft);padding:7px 8px;font-weight:600;font-size:10.5px;color:var(--ink-2);
+  text-align:left;white-space:nowrap;position:relative;
+}
+table.sheet th.auto,table.sheet td.auto{background:#F1F9F2}
+table.sheet th.auto::after{content:"ƒ";position:absolute;right:5px;top:5px;font-family:Georgia,serif;font-style:italic;font-size:9px;color:var(--green)}
+table.sheet td{
+  border:1px solid var(--line-soft);padding:6px 8px;white-space:nowrap;color:var(--ink-2);font-size:11px;
+}
+table.sheet td.num,table.sheet th.num{text-align:center}
+table.sheet td.mono{font-family:var(--mono);font-size:10.5px}
+table.sheet tr.warn td{background:#FFF5F3}
+table.sheet tr.warn td.auto{background:#FDECEA}
+table.sheet tr.newrow td{animation:rowIn .6s ease}
+@keyframes rowIn{from{background:#FFF9C4}to{background:transparent}}
+table.sheet td .flag{display:inline-block;font-size:9px;font-weight:700;color:#B3261E;background:var(--red-soft);border-radius:4px;padding:1px 5px;margin-left:4px}
+table.sheet td .nps-good{color:var(--green-dark);font-weight:700}
+table.sheet td .nps-bad{color:#B3261E;font-weight:700}
+table.sheet .rowno{background:#F8F9FA;color:var(--muted);text-align:center;width:26px;font-family:var(--mono);font-size:10px}
+table.sheet td.wrap{white-space:normal;min-width:150px;max-width:220px;line-height:1.5}
+.toolbar{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line-soft);background:#fff;flex-wrap:wrap}
+.toolbar .tb-title{font-size:11.5px;font-weight:600;color:var(--ink-2)}
+.toolbar label{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;margin-left:auto;cursor:pointer}
+.toolbar input{accent-color:var(--green);width:14px;height:14px}
+
+/* kpi */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 1px 4px rgba(60,64,67,.08)}
+.kpi .k-label{font-size:10.5px;color:var(--muted);letter-spacing:.02em;display:flex;align-items:center;gap:4px}
+.kpi .k-label i{font-style:normal;font-family:Georgia,serif;color:var(--green);font-size:11px}
+.kpi .k-val{font-size:25px;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi .k-val small{font-size:12px;font-weight:500;color:var(--muted);margin-left:2px}
+.kpi .k-sub{font-size:10.5px;color:var(--green-dark);font-weight:500;margin-top:1px}
+.kpi .k-sub.down{color:#B3261E}
+
+/* charts */
+.charts{display:grid;grid-template-columns:1.05fr 1fr;gap:10px;margin-bottom:12px}
+.chart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;box-shadow:0 1px 4px rgba(60,64,67,.08)}
+.chart h3{font-size:12px;margin:0 0 2px;font-weight:700;color:var(--ink)}
+.chart .c-sub{font-size:10px;color:var(--muted);margin:0 0 12px}
+.bar-row{display:grid;grid-template-columns:48px 1fr 34px;align-items:center;gap:8px;margin-bottom:8px}
+.bar-row .bl{font-size:11px;color:var(--ink-2);font-weight:500}
+.bar-track{height:10px;background:#F1F3F4;border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#8E6BD8,#673AB7);transition:width .6s ease}
+.bar-row .bv{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--purple-dark);text-align:right}
+.nps-flex{display:flex;align-items:center;gap:16px}
+.nps-score{text-align:center;flex:none}
+.nps-score b{display:block;font-size:34px;line-height:1.05;font-weight:800;color:var(--green-dark);font-variant-numeric:tabular-nums}
+.nps-score span{font-size:9.5px;color:var(--muted);letter-spacing:.04em}
+.nps-bars{flex:1;min-width:0}
+.nps-stack{display:flex;height:12px;border-radius:99px;overflow:hidden;background:#F1F3F4;margin-bottom:8px}
+.nps-stack i{display:block;height:100%}
+.nps-stack .det{background:#D93025}.nps-stack .pas{background:#F9AB00}.nps-stack .pro{background:#188038}
+.nps-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--muted)}
+.nps-legend b{font-weight:700;color:var(--ink-2)}
+.nps-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.purpose-wrap{display:flex;align-items:center;gap:18px}
+.donut{width:104px;height:104px;border-radius:50%;flex:none;position:relative;background:conic-gradient(#673AB7 0 0);transition:.4s}
+.donut::after{content:"";position:absolute;inset:21px;border-radius:50%;background:#fff}
+.donut .d-center{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-size:10px;color:var(--muted);text-align:center;line-height:1.3}
+.donut .d-center b{display:block;font-size:18px;color:var(--ink);font-weight:700}
+.p-legend{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;gap:6px}
+.p-legend li{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--ink-2)}
+.p-legend i{width:9px;height:9px;border-radius:3px;flex:none}
+.p-legend b{margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:600}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.kw span{font-size:11px;padding:5px 10px;border-radius:99px;background:#F1F3F4;color:var(--ink-2);font-weight:500}
+.kw span b{color:var(--purple-dark);font-family:var(--mono);margin-left:3px;font-size:10.5px}
+.kw span.big{background:var(--purple-soft);color:var(--purple-dark)}
+
+/* automation flow */
+.flow{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 1px 4px rgba(60,64,67,.08);margin-bottom:12px}
+.flow h3{font-size:12.5px;margin:0 0 12px;font-weight:700}
+.flow-track{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.flow-step{
+  background:#F8F9FA;border:1px solid var(--line-soft);border-radius:12px;padding:12px 12px 11px;position:relative;
+}
+.flow-step .fs-no{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--green-dark);background:var(--green-soft);display:inline-block;border-radius:5px;padding:2px 6px;margin-bottom:6px}
+.flow-step b{display:block;font-size:11.5px;color:var(--ink);margin-bottom:2px}
+.flow-step p{font-size:10px;color:var(--muted);margin:0;line-height:1.6}
+.flow-step::after{content:"→";position:absolute;right:-8px;top:50%;transform:translateY(-50%);color:#BDBDBD;font-size:11px;z-index:1}
+.flow-step:last-child::after{display:none}
+.auto-rules{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.auto-rules .chip{font-size:10px}
+
+/* admin footer */
+.ad-note{font-size:10.5px;color:var(--muted);margin:12px 4px 0;line-height:1.7;text-align:center}
+
+/* site footer */
+.site-footer{margin-top:34px;background:#202124;color:#9AA0A6;text-align:center;padding:22px 18px 30px}
+.site-footer p{font-size:10px;margin:0 0 10px;line-height:1.7}
+.site-footer a{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.08em;color:#E8DCC8;border:1px solid rgba(232,220,200,.32);padding:6px 14px;border-radius:99px;text-decoration:none}
+.site-footer a b{font-weight:600}
+
+/* toast */
+.toast{
+  position:fixed;z-index:90;left:50%;bottom:28px;transform:translate(-50%,12px);
+  background:rgba(32,33,36,.95);color:#fff;font-size:12px;padding:11px 18px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 26px rgba(0,0,0,.3);max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== responsive ===== */
+@media (max-width:820px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .charts{grid-template-columns:1fr}
+  .flow-track{grid-template-columns:1fr 1fr}
+  .flow-step:nth-child(2)::after{display:none}
+}
+@media (max-width:560px){
+  .fhead{padding:20px 18px 16px}
+  .fhead h1{font-size:21px}
+  .q{padding:18px 16px 16px}
+  .foot{padding:16px 16px 20px}
+  .checks{grid-template-columns:1fr}
+  .topbar{padding:10px 14px;gap:8px}
+  .topbar .brand span{display:none}
+  .mode-tabs button{font-size:11px;padding:6px 11px}
+  .gs th:first-child{width:58px}
+  .gs td,.gs th{font-size:11px}
+  .kpi .k-val{font-size:22px}
+  .flow-track{grid-template-columns:1fr}
+  .flow-step::after{display:none}
+  .nps-scale{gap:3px}
+  .nps-scale label{min-width:0;flex:1}
+  .nps-scale span{height:32px;font-size:11px;border-radius:7px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.no-anim *,.no-anim *::before,.no-anim *::after{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">✓</span>
+    <div><b>구글 폼 · 자동 집계 시트</b> &nbsp;<span>샘플 | TJK스튜디오</span></div>
+  </div>
+  <div class="mode-tabs" role="tablist" aria-label="화면 전환">
+    <button type="button" id="tabSurvey" class="on" role="tab" aria-selected="true">설문 화면</button>
+    <button type="button" id="tabAdmin" role="tab" aria-selected="false">응답 시트 · 자동 집계</button>
+  </div>
+</header>
+
+<main class="shell">
+  <p class="sample-note" id="sampleNote">샘플 페이지입니다 — 구글 폼 설문과 구글 시트 자동 집계 화면을 재현한 데모예요. 설문에 답하면 오른쪽 <b>응답 시트 · 자동 집계</b>에 바로 반영됩니다.</p>
+
+  <!-- ================= SURVEY VIEW ================= -->
+  <section class="view on" id="viewSurvey" role="tabpanel">
+    <div class="survey-wrap">
+      <div class="fcard">
+        <div class="fhead">
+          <p class="tiny">CUSTOMER SURVEY · SAMPLE</p>
+          <h1>오후의 볕 고객 만족도 조사</h1>
+          <p>오후의 볕을 찾아 주셔서 감사합니다. 더 나은 카페가 되기 위해 오늘 경험을 들려주세요. 응답은 약 1분이면 끝나요.</p>
+          <p class="reqline"><b>* 표시는 필수 질문입니다.</b> &nbsp;·&nbsp; 응답은 익명으로 집계됩니다.</p>
+        </div>
+      </div>
+
+      <div class="err-banner" id="errBanner">아직 답하지 않은 필수 질문이 있어요. 빨간색으로 표시된 질문을 확인해 주세요.</div>
+
+      <form id="surveyForm" novalidate>
+        <!-- Q1 -->
+        <div class="q" id="q1">
+          <div class="q-top"><p class="q-title">1. 오늘 방문하신 목적은 무엇인가요?<span class="req">*</span></p></div>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="purpose" value="음료·디저트"><span>음료·디저트를 즐기러 왔어요</span></label>
+            <label class="opt"><input type="radio" name="purpose" value="작업·공부"><span>작업이나 공부를 하러 왔어요</span></label>
+            <label class="opt"><input type="radio" name="purpose" value="모임"><span>친구·지인과 모임이 있어요</span></label>
+            <label class="opt"><input type="radio" name="purpose" value="기타"><span>기타</span></label>
+          </div>
+          <p class="q-err">필수 질문입니다.</p>
+        </div>
+
+        <!-- Q2 -->
+        <div class="q" id="q2">
+          <div class="q-top"><p class="q-title">2. 오늘 드신 메뉴는 무엇인가요?<span class="req">*</span></p></div>
+          <p class="q-desc">가장 대표적인 메뉴 하나를 선택해 주세요.</p>
+          <select class="sel" id="menuSelect">
+            <option value="">메뉴를 선택해 주세요</option>
+            <option>시그니처 라떼</option>
+            <option>말차 라떼</option>
+            <option>레몬에이드</option>
+            <option>크루아상</option>
+            <option>티라미수</option>
+            <option>기타</option>
+          </select>
+          <p class="q-err">필수 질문입니다.</p>
+        </div>
+
+        <!-- Q3 grid -->
+        <div class="q" id="q3">
+          <div class="q-top"><p class="q-title">3. 다음 항목별 만족도를 평가해 주세요.<span class="req">*</span></p></div>
+          <p class="q-desc">1점(매우 불만족) ~ 5점(매우 만족)</p>
+          <div class="grid-scale">
+            <table class="gs">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>1<small><br>매우<br>불만족</small></th>
+                  <th>2</th>
+                  <th>3<small><br>보통</small></th>
+                  <th>4</th>
+                  <th>5<small><br>매우<br>만족</small></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>맛</td><td><input type="radio" name="s0" value="1"></td><td><input type="radio" name="s0" value="2"></td><td><input type="radio" name="s0" value="3"></td><td><input type="radio" name="s0" value="4"></td><td><input type="radio" name="s0" value="5"></td></tr>
+                <tr><td>가격</td><td><input type="radio" name="s1" value="1"></td><td><input type="radio" name="s1" value="2"></td><td><input type="radio" name="s1" value="3"></td><td><input type="radio" name="s1" value="4"></td><td><input type="radio" name="s1" value="5"></td></tr>
+                <tr><td>친절</td><td><input type="radio" name="s2" value="1"></td><td><input type="radio" name="s2" value="2"></td><td><input type="radio" name="s2" value="3"></td><td><input type="radio" name="s2" value="4"></td><td><input type="radio" name="s2" value="5"></td></tr>
+                <tr><td>분위기</td><td><input type="radio" name="s3" value="1"></td><td><input type="radio" name="s3" value="2"></td><td><input type="radio" name="s3" value="3"></td><td><input type="radio" name="s3" value="4"></td><td><input type="radio" name="s3" value="5"></td></tr>
+                <tr><td>청결</td><td><input type="radio" name="s4" value="1"></td><td><input type="radio" name="s4" value="2"></td><td><input type="radio" name="s4" value="3"></td><td><input type="radio" name="s4" value="4"></td><td><input type="radio" name="s4" value="5"></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="q-err">모든 항목에 답해 주세요.</p>
+        </div>
+
+        <!-- Q4 -->
+        <div class="q" id="q4">
+          <div class="q-top"><p class="q-title">4. 오늘 한 번 방문에 지출하신 금액은 얼마인가요?</p></div>
+          <p class="q-desc">대략적인 금액으로 적어 주세요. (선택)</p>
+          <div class="num-input"><input type="number" id="spendInput" min="0" step="100" inputmode="numeric" placeholder="예: 8500"><span>원</span></div>
+        </div>
+
+        <!-- Q5 NPS -->
+        <div class="q" id="q5">
+          <div class="q-top"><p class="q-title">5. 오후의 볕을 지인에게 추천하실 의향이 있나요?<span class="req">*</span></p></div>
+          <p class="q-desc">0점(전혀 추천하지 않음) ~ 10점(적극 추천)</p>
+          <div class="nps-scale" role="radiogroup" aria-label="추천 의향 0에서 10">
+            <label><input type="radio" name="nps" value="0"><span>0</span></label>
+            <label><input type="radio" name="nps" value="1"><span>1</span></label>
+            <label><input type="radio" name="nps" value="2"><span>2</span></label>
+            <label><input type="radio" name="nps" value="3"><span>3</span></label>
+            <label><input type="radio" name="nps" value="4"><span>4</span></label>
+            <label><input type="radio" name="nps" value="5"><span>5</span></label>
+            <label><input type="radio" name="nps" value="6"><span>6</span></label>
+            <label><input type="radio" name="nps" value="7"><span>7</span></label>
+            <label><input type="radio" name="nps" value="8"><span>8</span></label>
+            <label><input type="radio" name="nps" value="9"><span>9</span></label>
+            <label><input type="radio" name="nps" value="10"><span>10</span></label>
+          </div>
+          <div class="nps-ends"><span>전혀 추천하지 않음</span><span>적극 추천</span></div>
+          <p class="q-err">필수 질문입니다.</p>
+        </div>
+
+        <!-- Q6 conditional -->
+        <div class="q hidden" id="q6">
+          <span class="branch-tag">조건부 질문 · 자동 분기</span>
+          <div class="q-top"><p class="q-title">6. 불편하셨거나 개선이 필요한 점을 모두 선택해 주세요.</p></div>
+          <p class="cond-banner">앞 질문에서 만족도가 낮거나(3점 이하·추천 의향 6점 이하) 응답하신 분께만 나타나는 질문이에요.</p>
+          <div class="checks">
+            <label class="opt"><input type="checkbox" name="issue" value="대기 시간"><span>대기 시간이 길었어요</span></label>
+            <label class="opt"><input type="checkbox" name="issue" value="소음"><span>공간이 시끄러웠어요</span></label>
+            <label class="opt"><input type="checkbox" name="issue" value="좌석 부족"><span>좌석이 부족했어요</span></label>
+            <label class="opt"><input type="checkbox" name="issue" value="가격"><span>가격이 부담스러웠어요</span></label>
+            <label class="opt"><input type="checkbox" name="issue" value="위생"><span>위생이 아쉬웠어요</span></label>
+            <label class="opt"><input type="checkbox" name="issue" value="특별히 없음"><span>특별히 없어요</span></label>
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="q" id="q7">
+          <div class="q-top"><p class="q-title">7. 개선되었으면 하는 점이나 한마디를 남겨 주세요.</p></div>
+          <textarea id="commentInput" rows="3" maxlength="200" placeholder="자유롭게 적어 주세요 (선택)" style="width:100%;border:1px solid var(--line);border-bottom:2px solid #9E9E9E;border-radius:6px;padding:11px 12px;font-size:13.5px;font-family:inherit;outline:none;resize:vertical;line-height:1.6"></textarea>
+        </div>
+
+        <!-- consent & submit -->
+        <div class="foot" id="footBox">
+          <label class="consent"><input type="checkbox" id="consentCheck"><span>응답 내용은 익명으로 통계 목적에만 사용되며, 개인을 식별하는 정보는 수집하지 않습니다. (필수)</span></label>
+          <div class="actions">
+            <button class="btn primary" type="submit">제출하기</button>
+            <button class="btn ghost" type="button" id="resetBtn">양식 지우기</button>
+          </div>
+          <p class="form-foot-note">※ 샘플에서는 실제로 전송되지 않고 지금 보시는 브라우저에서만 처리됩니다. 실제 제작 시에는 응답이 구글 시트에 자동으로 쌓이고, 정해진 조건에 따라 담당자 알림까지 자동으로 이어집니다.</p>
+        </div>
+      </form>
+
+      <!-- success -->
+      <div class="success hidden" id="successBox">
+        <div class="check"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+        <h2>응답이 제출되었어요</h2>
+        <p>소중한 의견 감사합니다.<br>응답은 익명으로 저장되고, 아래 과정을 거쳐 자동으로 집계됩니다.</p>
+        <div class="pipeline">
+          <span>1. 폼 제출</span><i>→</i>
+          <span class="hl">2. 응답 시트에 행 자동 추가</span><i>→</i>
+          <span class="hl">3. 수식·차트 자동 갱신</span><i>→</i>
+          <span>4. 조건 충족 시 담당자 알림</span>
+        </div>
+        <button class="link-btn" type="button" id="goAdminBtn">방금 내 응답이 집계되는 화면 보기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN VIEW ================= -->
+  <section class="view" id="viewAdmin" role="tabpanel">
+    <div class="admin-wrap">
+
+      <div class="ad-head">
+        <div class="sheet-ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg></div>
+        <div class="t">
+          <h2>오후의 볕 — 고객 만족도 응답 시트</h2>
+          <p>구글 설문지 응답 ↔ 구글 시트 자동 연동 · 마지막 업데이트: 방금</p>
+        </div>
+        <div class="badges">
+          <span class="chip green">● 자동 동기화</span>
+          <span class="chip purple">수식 2열</span>
+          <span class="chip red">조건부 강조 1열</span>
+        </div>
+      </div>
+
+      <div class="formula-bar">
+        <span class="fx">fx</span>
+        <span class="cellref" id="fxRef">I2</span>
+        <code id="fxCode">=ROUND(AVERAGE(D2:H2),1)</code>
+      </div>
+
+      <div class="sheet-wrap">
+        <div class="toolbar">
+          <span class="tb-title">응답 목록</span>
+          <span class="chip" id="rowCountChip">총 0건</span>
+          <span class="chip green">새 응답은 첫 행에 자동 추가</span>
+          <label><input type="checkbox" id="warnOnly"> 주의 응답만 보기</label>
+        </div>
+        <div class="table-scroll">
+          <table class="sheet" id="sheetTable">
+            <thead id="sheetHead"></thead>
+            <tbody id="sheetBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="kpis">
+        <div class="kpi"><div class="k-label"><i>ƒ</i>총 응답 수</div><div class="k-val" id="kpiTotal">0<small>건</small></div><div class="k-sub" id="kpiTotalSub">이번 주 신규 응답</div></div>
+        <div class="kpi"><div class="k-label"><i>ƒ</i>평균 만족도</div><div class="k-val" id="kpiAvg">0<small>/ 5.0</small></div><div class="k-sub" id="kpiAvgSub">전 항목 평균</div></div>
+        <div class="kpi"><div class="k-label"><i>ƒ</i>재방문 의향 평균</div><div class="k-val" id="kpiNps">0<small>/ 10</small></div><div class="k-sub">추천 의향 점수 평균</div></div>
+        <div class="kpi"><div class="k-label"><i>ƒ</i>NPS</div><div class="k-val" id="kpiNpsScore">0</div><div class="k-sub" id="kpiNpsSub">추천 − 불만 비율</div></div>
+      </div>
+
+      <!-- charts -->
+      <div class="charts">
+        <div class="chart">
+          <h3>항목별 평균 만족도</h3>
+          <p class="c-sub">=AVERAGE(D2:H2) 열을 항목별로 다시 평균</p>
+          <div id="avgBars"></div>
+        </div>
+        <div class="chart">
+          <h3>NPS 추천 의향 분포</h3>
+          <p class="c-sub">9~10 추천 · 7~8 중립 · 0~6 불만</p>
+          <div class="nps-flex">
+            <div class="nps-score"><b id="npsBig">0</b><span>NPS SCORE</span></div>
+            <div class="nps-bars">
+              <div class="nps-stack"><i class="det" id="npsDet"></i><i class="pas" id="npsPas"></i><i class="pro" id="npsPro"></i></div>
+              <div class="nps-legend">
+                <span><i style="background:#D93025"></i>불만 <b id="npsDetN">0</b></span>
+                <span><i style="background:#F9AB00"></i>중립 <b id="npsPasN">0</b></span>
+                <span><i style="background:#188038"></i>추천 <b id="npsProN">0</b></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="chart">
+          <h3>방문 목적별 응답</h3>
+          <p class="c-sub">=QUERY(응답!B:B,"select B, count(B) group by B")</p>
+          <div class="purpose-wrap">
+            <div class="donut" id="donut"><div class="d-center"><b id="donutTotal">0</b>응답</div></div>
+            <ul class="p-legend" id="purposeLegend"></ul>
+          </div>
+        </div>
+        <div class="chart">
+          <h3>주관식 의견 키워드</h3>
+          <p class="c-sub">한마디 응답에서 자주 나온 단어 Top</p>
+          <div class="kw" id="kwBox"></div>
+          <div class="kw" style="margin-top:12px">
+            <span class="chip red" id="warnChip">확인 필요 응답 0건</span>
+            <span class="chip green">분기 질문 응답 별도 열 저장</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- automation flow -->
+      <div class="flow">
+        <h3>이 시트에 들어 있는 자동화</h3>
+        <div class="flow-track">
+          <div class="flow-step"><span class="fs-no">STEP 1</span><b>폼 응답 자동 연결</b><p>구글 폼에 응답이 들어오면 시트에 새 행이 자동으로 추가됩니다.</p></div>
+          <div class="flow-step"><span class="fs-no">STEP 2</span><b>수식 열 자동 계산</b><p>I열 평균 만족도, L열 NPS 등급이 행마다 자동으로 계산됩니다.</p></div>
+          <div class="flow-step"><span class="fs-no">STEP 3</span><b>조건부 서식 강조</b><p>평균 3점 이하 또는 추천 의향 6점 이하 응답은 빨간색으로 표시됩니다.</p></div>
+          <div class="flow-step"><span class="fs-no">STEP 4</span><b>담당자 알림</b><p>주의 응답이 들어오면 메일·메신저로 바로 알리고, 매주 월요일 요약을 보냅니다.</p></div>
+        </div>
+        <div class="auto-rules">
+          <span class="chip green">=ARRAYFORMULA 평균 만족도</span>
+          <span class="chip green">=IF NPS 등급 자동 분류</span>
+          <span class="chip">조건부 서식</span>
+          <span class="chip">QUERY 요약</span>
+          <span class="chip">차트 자동 갱신</span>
+          <span class="chip">Apps Script 알림 메일</span>
+          <span class="chip">주간 요약</span>
+        </div>
+      </div>
+
+      <p class="ad-note">※ 위 응답 7건은 샘플 데이터입니다. 설문 화면에서 제출하시면 이 시트와 차트에 방금 응답이 바로 반영됩니다.<br>실제 제작 시에는 고객님의 구글 계정에 실제 폼·시트를 만들어 드립니다.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>구글 폼·시트 연동 샘플 화면입니다. 실제 제작 시 고객님의 내용에 맞춰 설문을 설계해 드립니다.</p>
+    <a href="https://kmong.com/@TJK%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4" target="_blank" rel="noopener">Sample by <b>TJK스튜디오</b></a>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var SCORES = ["맛","가격","친절","분위기","청결"];
+  var PURPOSE_COLORS = {"음료·디저트":"#673AB7","작업·공부":"#188038","모임":"#F9AB00","기타":"#5F6368"};
+
+  /* ---------- seed data (sample) ---------- */
+  var responses = [
+    {time:"12-23 10:12", purpose:"작업·공부", menu:"시그니처 라떼", scores:[5,4,5,5,4], spend:6500, nps:10, issues:[], comment:"조용해서 공부하기 좋아요. 라떼도 최고!"},
+    {time:"12-23 11:40", purpose:"음료·디저트", menu:"말차 라떼", scores:[4,4,5,4,5], spend:8000, nps:9, issues:[], comment:"말차가 진하고 향이 좋아요"},
+    {time:"12-23 13:05", purpose:"모임", menu:"레몬에이드", scores:[3,4,4,3,4], spend:22000, nps:7, issues:["좌석 부족","소음"], comment:"피크 시간엔 자리가 조금 부족해요"},
+    {time:"12-22 15:22", purpose:"음료·디저트", menu:"크루아상", scores:[5,5,5,4,5], spend:5500, nps:10, issues:[], comment:"크루아상이 바삭하고 좋아요"},
+    {time:"12-22 16:10", purpose:"작업·공부", menu:"티라미수", scores:[4,3,4,5,4], spend:9000, nps:6, issues:["가격"], comment:"디저트 가격이 조금 있는 편이에요"},
+    {time:"12-21 18:44", purpose:"음료·디저트", menu:"티라미수", scores:[3,3,4,4,5], spend:9500, nps:4, issues:["대기 시간","가격"], comment:"주문 대기가 길었어요"},
+    {time:"12-20 14:03", purpose:"기타", menu:"기타", scores:[4,4,4,4,4], spend:7000, nps:8, issues:[], comment:"전반적으로 무난해요"}
+  ];
+  var newRowIndex = -1;
+
+  /* ---------- helpers ---------- */
+  function avgRow(r){ return r.scores.reduce(function(a,b){return a+b;},0) / r.scores.length; }
+  function npsClass(n){ return n>=9 ? "추천" : (n>=7 ? "중립" : "불만"); }
+  function isWarn(r){ return avgRow(r) <= 3 || r.nps <= 6; }
+  function fmt(n){ return Math.round(n*10)/10; }
+  function comma(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  /* ---------- sheet render ---------- */
+  var COLS = [
+    {k:"time", label:"응답 시각", cls:"mono"},
+    {k:"purpose", label:"방문 목적"},
+    {k:"menu", label:"드신 메뉴"},
+    {k:"s0", label:"맛", cls:"num"},
+    {k:"s1", label:"가격", cls:"num"},
+    {k:"s2", label:"친절", cls:"num"},
+    {k:"s3", label:"분위기", cls:"num"},
+    {k:"s4", label:"청결", cls:"num"},
+    {k:"avg", label:"평균 만족도", cls:"num auto", auto:true},
+    {k:"spend", label:"지출액(원)", cls:"num mono"},
+    {k:"nps", label:"추천 의향", cls:"num"},
+    {k:"npsClass", label:"NPS 등급", cls:"num auto", auto:true},
+    {k:"issues", label:"불편 사항 (분기)", cls:"wrap"},
+    {k:"comment", label:"한마디", cls:"wrap"}
+  ];
+
+  function renderHead(){
+    var letters = "";
+    var heads = '<tr><th class="rowno"></th>';
+    COLS.forEach(function(c, i){
+      var letter = String.fromCharCode(65 + i);
+      letters += '<th class="col-letter' + (c.auto ? ' auto':'') + '">' + letter + '</th>';
+      heads += '<th class="' + (c.cls || '') + '">' + c.label + '</th>';
+    });
+    heads += '</tr>';
+    document.getElementById("sheetHead").innerHTML = '<tr>' + letters + '</tr>' + heads;
+  }
+
+  function renderSheet(){
+    var warnOnly = document.getElementById("warnOnly").checked;
+    var rows = responses.map(function(r, i){ return {r:r, i:i}; }).filter(function(x){ return !warnOnly || isWarn(x.r); });
+    var body = "";
+    rows.forEach(function(x){
+      var r = x.r, i = x.i;
+      var avg = avgRow(r);
+      var cls = (isWarn(r) ? "warn " : "") + (i === newRowIndex ? "newrow" : "");
+      var npsCls = r.nps >= 9 ? "nps-good" : (r.nps <= 6 ? "nps-bad" : "");
+      body += '<tr class="' + cls + '" data-row="' + i + '">';
+      body += '<td class="rowno">' + (i + 2) + '</td>';
+      body += '<td class="mono">' + esc(r.time) + '</td>';
+      body += '<td>' + esc(r.purpose) + '</td>';
+      body += '<td>' + esc(r.menu) + '</td>';
+      r.scores.forEach(function(s){ body += '<td class="num">' + s + '</td>'; });
+      body += '<td class="num auto"><b>' + avg.toFixed(1) + '</b></td>';
+      body += '<td class="num mono">' + (r.spend ? comma(r.spend) : "-") + '</td>';
+      body += '<td class="num ' + npsCls + '">' + r.nps + '</td>';
+      body += '<td class="num auto">' + npsClass(r.nps) + '</td>';
+      body += '<td class="wrap">' + (r.issues.length ? esc(r.issues.join(", ")) : "—") + (isWarn(r) ? '<span class="flag">확인</span>' : '') + '</td>';
+      body += '<td class="wrap">' + (r.comment ? esc(r.comment) : "—") + '</td>';
+      body += '</tr>';
+    });
+    if(!rows.length){
+      body = '<tr><td colspan="' + (COLS.length + 1) + '" style="text-align:center;color:#9AA0A6;padding:20px">표시할 응답이 없어요.</td></tr>';
+    }
+    document.getElementById("sheetBody").innerHTML = body;
+    document.getElementById("rowCountChip").textContent = "총 " + responses.length + "건";
+    document.getElementById("kpiTotal").innerHTML = responses.length + '<small>건</small>';
+  }
+
+  /* ---------- KPIs & charts ---------- */
+  function renderStats(){
+    var n = responses.length;
+    var itemAvg = SCORES.map(function(_, idx){
+      var sum = 0, cnt = 0;
+      responses.forEach(function(r){ sum += r.scores[idx]; cnt++; });
+      return cnt ? sum/cnt : 0;
+    });
+    var allSum = 0, allCnt = 0;
+    responses.forEach(function(r){ r.scores.forEach(function(s){ allSum += s; allCnt++; }); });
+    var overall = allCnt ? allSum/allCnt : 0;
+    var npsAvg = n ? responses.reduce(function(a,r){ return a + r.nps; },0)/n : 0;
+    var pro = responses.filter(function(r){ return r.nps >= 9; }).length;
+    var det = responses.filter(function(r){ return r.nps <= 6; }).length;
+    var pas = n - pro - det;
+    var npsScore = n ? Math.round((pro - det) / n * 100) : 0;
+
+    document.getElementById("kpiAvg").innerHTML = overall.toFixed(1) + '<small>/ 5.0</small>';
+    document.getElementById("kpiNps").innerHTML = npsAvg.toFixed(1) + '<small>/ 10</small>';
+    document.getElementById("kpiNpsScore").textContent = (npsScore > 0 ? "+" : "") + npsScore;
+    document.getElementById("kpiNpsSub").textContent = "추천 " + pro + " · 중립 " + pas + " · 불만 " + det;
+
+    // bars
+    var barHtml = "";
+    SCORES.forEach(function(label, i){
+      var v = itemAvg[i];
+      barHtml += '<div class="bar-row"><span class="bl">' + label + '</span>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + (v/5*100) + '%"></div></div>' +
+        '<span class="bv">' + v.toFixed(1) + '</span></div>';
+    });
+    document.getElementById("avgBars").innerHTML = barHtml;
+
+    // nps
+    document.getElementById("npsBig").textContent = (npsScore > 0 ? "+" : "") + npsScore;
+    document.getElementById("npsDetN").textContent = det;
+    document.getElementById("npsPasN").textContent = pas;
+    document.getElementById("npsProN").textContent = pro;
+    document.getElementById("npsDet").style.width = (n ? det/n*100 : 0) + "%";
+    document.getElementById("npsPas").style.width = (n ? pas/n*100 : 0) + "%";
+    document.getElementById("npsPro").style.width = (n ? pro/n*100 : 0) + "%";
+
+    // purpose donut
+    var purposes = ["음료·디저트","작업·공부","모임","기타"];
+    var counts = {};
+    purposes.forEach(function(p){ counts[p] = 0; });
+    responses.forEach(function(r){ counts[r.purpose] = (counts[r.purpose] || 0) + 1; });
+    var stops = [], acc = 0, legend = "";
+    purposes.forEach(function(p){
+      var c = counts[p] || 0;
+      var start = n ? acc/n*360 : 0;
+      acc += c;
+      var end = n ? acc/n*360 : 0;
+      if(c > 0) stops.push(PURPOSE_COLORS[p] + " " + start + "deg " + end + "deg");
+      legend += '<li><i style="background:' + PURPOSE_COLORS[p] + '"></i>' + p + ' <b>' + c + '건</b></li>';
+    });
+    document.getElementById("donut").style.background = "conic-gradient(" + (stops.join(",") || "#E8EAED 0 360deg") + ")";
+    document.getElementById("donutTotal").textContent = n;
+    document.getElementById("purposeLegend").innerHTML = legend;
+
+    // keywords from comments
+    var words = ["조용","라떼","가격","대기","자리","크루아상","말차","공부","친절","분위기"];
+    var kw = [];
+    words.forEach(function(w){
+      var c = 0;
+      responses.forEach(function(r){ if(r.comment.indexOf(w) !== -1) c += 1; });
+      if(c > 0) kw.push({w:w, c:c});
+    });
+    kw.sort(function(a,b){ return b.c - a.c; });
+    document.getElementById("kwBox").innerHTML = kw.length
+      ? kw.slice(0,8).map(function(k, i){ return '<span class="' + (i === 0 ? "big" : "") + '">' + k.w + '<b>' + k.c + '</b></span>'; }).join("")
+      : '<span>아직 의견이 없어요</span>';
+
+    var warnCount = responses.filter(isWarn).length;
+    document.getElementById("warnChip").textContent = "확인 필요 응답 " + warnCount + "건";
+    document.getElementById("warnChip").style.display = "";
+  }
+
+  function renderAll(){
+    renderSheet();
+    renderStats();
+  }
+
+  /* ---------- tabs ---------- */
+  var tabSurvey = document.getElementById("tabSurvey"), tabAdmin = document.getElementById("tabAdmin");
+  var viewSurvey = document.getElementById("viewSurvey"), viewAdmin = document.getElementById("viewAdmin");
+  function showView(which){
+    var admin = which === "admin";
+    tabSurvey.classList.toggle("on", !admin); tabSurvey.setAttribute("aria-selected", admin ? "false":"true");
+    tabAdmin.classList.toggle("on", admin); tabAdmin.setAttribute("aria-selected", admin ? "true":"false");
+    viewSurvey.classList.toggle("on", !admin);
+    viewAdmin.classList.toggle("on", admin);
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  tabSurvey.addEventListener("click", function(){ showView("survey"); });
+  tabAdmin.addEventListener("click", function(){ showView("admin"); });
+
+  /* ---------- conditional branching ---------- */
+  var q6 = document.getElementById("q6");
+  var form = document.getElementById("surveyForm");
+  function formAvg(){
+    var vals = [];
+    for(var i=0;i<5;i++){
+      var el = form.querySelector('input[name="s' + i + '"]:checked');
+      if(el) vals.push(parseInt(el.value, 10));
+    }
+    if(vals.length < 5) return null;
+    return vals.reduce(function(a,b){return a+b;},0)/vals.length;
+  }
+  function updateBranch(){
+    var a = formAvg();
+    var npsEl = form.querySelector('input[name="nps"]:checked');
+    var low = (a !== null && a <= 3) || (npsEl && parseInt(npsEl.value,10) <= 6);
+    q6.classList.toggle("hidden", !low);
+    if(low) q6.classList.remove("hidden");
+  }
+  form.addEventListener("change", updateBranch);
+
+  /* ---------- validation & submit ---------- */
+  function markErr(id, on){
+    var el = document.getElementById(id);
+    if(el) el.classList.toggle("err", !!on);
+  }
+  function validate(){
+    var ok = true, firstErr = null;
+    var purpose = form.querySelector('input[name="purpose"]:checked');
+    markErr("q1", !purpose); if(!purpose){ ok = false; firstErr = firstErr || "q1"; }
+    var menu = document.getElementById("menuSelect").value;
+    markErr("q2", !menu); if(!menu){ ok = false; firstErr = firstErr || "q2"; }
+    var gridOk = true;
+    for(var i=0;i<5;i++){ if(!form.querySelector('input[name="s' + i + '"]:checked')) gridOk = false; }
+    markErr("q3", !gridOk); if(!gridOk){ ok = false; firstErr = firstErr || "q3"; }
+    var npsEl = form.querySelector('input[name="nps"]:checked');
+    markErr("q5", !npsEl); if(!npsEl){ ok = false; firstErr = firstErr || "q5"; }
+    var consent = document.getElementById("consentCheck").checked;
+    document.getElementById("footBox").style.outline = consent ? "" : "2px solid #D93025";
+    document.getElementById("footBox").style.borderRadius = "16px";
+    if(!consent){ ok = false; firstErr = firstErr || "footBox"; }
+    var banner = document.getElementById("errBanner");
+    banner.classList.toggle("show", !ok);
+    if(firstErr){
+      document.getElementById(firstErr).scrollIntoView({behavior:"smooth", block:"center"});
+    }
+    return ok;
+  }
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if(!validate()) return;
+    var now = new Date();
+    var hh = (now.getHours()<10?"0":"") + now.getHours();
+    var mm = (now.getMinutes()<10?"0":"") + now.getMinutes();
+    var month = now.getMonth()+1, day = now.getDate();
+    var timeStr = (month<10?"0":"") + month + "-" + (day<10?"0":"") + day + " " + hh + ":" + mm;
+    var scores = [];
+    for(var i=0;i<5;i++){ scores.push(parseInt(form.querySelector('input[name="s' + i + '"]:checked').value, 10)); }
+    var issues = [];
+    q6.querySelectorAll('input[name="issue"]:checked').forEach(function(c){ issues.push(c.value); });
+    if(issues.indexOf("특별히 없음") !== -1) issues = [];
+    var entry = {
+      time: timeStr,
+      purpose: form.querySelector('input[name="purpose"]:checked').value,
+      menu: document.getElementById("menuSelect").value,
+      scores: scores,
+      spend: parseInt(document.getElementById("spendInput").value, 10) || 0,
+      nps: parseInt(form.querySelector('input[name="nps"]:checked').value, 10),
+      issues: issues,
+      comment: document.getElementById("commentInput").value.trim()
+    };
+    responses.unshift(entry);
+    newRowIndex = 0;
+    renderAll();
+
+    form.classList.add("hidden");
+    document.getElementById("errBanner").classList.remove("show");
+    document.getElementById("successBox").classList.remove("hidden");
+    document.getElementById("sampleNote").scrollIntoView({behavior:"smooth", block:"center"});
+    toastShow("응답이 시트에 반영되었어요. 아래 버튼으로 집계 화면을 확인해 보세요.");
+  });
+
+  document.getElementById("goAdminBtn").addEventListener("click", function(){
+    showView("admin");
+    setTimeout(function(){
+      var row = document.querySelector('#sheetBody tr[data-row="0"]');
+      if(row) row.scrollIntoView({behavior:"smooth", block:"center"});
+    }, 250);
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    form.reset();
+    document.querySelectorAll(".q.err").forEach(function(q){ q.classList.remove("err"); });
+    document.getElementById("errBanner").classList.remove("show");
+    document.getElementById("footBox").style.outline = "";
+    q6.classList.add("hidden");
+  });
+
+  document.getElementById("warnOnly").addEventListener("change", renderSheet);
+
+  /* formula bar follows hovered auto cell */
+  document.querySelector("#sheetBody").addEventListener("mouseover", function(e){
+    var td = e.target.closest("td.auto");
+    if(!td) return;
+    var row = td.parentElement;
+    var cellIdx = Array.prototype.indexOf.call(row.children, td);
+    var letter = String.fromCharCode(65 + cellIdx) + (parseInt(row.querySelector(".rowno").textContent,10));
+    document.getElementById("fxRef").textContent = letter;
+    document.getElementById("fxCode").textContent = (letter.charAt(0) === "I") ? "=ROUND(AVERAGE(D" + letter.slice(1) + ":H" + letter.slice(1) + "),1)" : '=IF(K' + letter.slice(1) + '>=9,"추천",IF(K' + letter.slice(1) + '>=7,"중립","불만"))';
+  });
+  document.querySelector("#sheetBody").addEventListener("mouseleave", function(){
+    document.getElementById("fxRef").textContent = "I2";
+    document.getElementById("fxCode").textContent = "=ROUND(AVERAGE(D2:H2),1)";
+  });
+
+  /* toast */
+  var toastEl = document.getElementById("toast"), tTimer = null;
+  function toastShow(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(tTimer); tTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3000);
+  }
+
+  renderHead();
+  renderAll();
+})();
+</script>
+</body>
+</html>

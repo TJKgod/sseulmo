@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>김현우 · 다온 인테리어 — 모바일 명함 + QR | 샘플</title>
+<meta name="description" content="다온 인테리어 김현우 대표의 모바일 명함입니다. QR을 스캔하면 연락처 저장, 상담 신청, 시공 사례를 한 번에 볼 수 있습니다.">
+<meta name="theme-color" content="#12231D">
+<meta property="og:title" content="김현우 · 다온 인테리어 — 모바일 명함">
+<meta property="og:description" content="공간의 첫인상을 설계합니다. QR 스캔으로 연락처 저장·상담 신청까지 한 번에.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312231D'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23C9A66B' font-family='Georgia'%3ED%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#12231D;
+  --ink-2:#1B342B;
+  --emerald:#1E4D3E;
+  --emerald-2:#2A6350;
+  --gold:#C9A66B;
+  --gold-light:#EBD9B8;
+  --cream:#F6F2EA;
+  --paper:#FFFFFF;
+  --text:#222A26;
+  --muted:#7B8680;
+  --line:#E6E1D6;
+  --line-dark:rgba(255,255,255,.14);
+  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --serif:'Noto Serif KR','Nanum Myeongjo',serif;
+  --latin:'Cormorant Garamond',Georgia,serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--sans);color:var(--text);line-height:1.65;word-break:keep-all;
+  background:
+    radial-gradient(900px 500px at 50% 0%, #E9EFEA 0%, transparent 65%),
+    #D9DFDA;
+  -webkit-font-smoothing:antialiased;
+}
+.frame{
+  max-width:440px;margin:0 auto;min-height:100vh;position:relative;overflow-x:hidden;
+  background:var(--cream);box-shadow:0 0 80px rgba(18,35,29,.28);
+}
+svg{display:block}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* top bar */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 18px;
+  background:rgba(246,242,234,.86);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(18,35,29,.07);
+}
+.topbar .brand{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.06em;color:var(--emerald);font-weight:700}
+.topbar .brand .dot{width:20px;height:20px;border-radius:6px;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-family:var(--latin);font-weight:700;font-size:13px}
+.topbar .actions{display:flex;gap:7px}
+.topbar button{
+  border:1px solid var(--line);background:var(--paper);border-radius:999px;
+  padding:7px 12px;font-size:11.5px;color:var(--text);font-weight:500;display:flex;align-items:center;gap:5px;
+}
+.topbar button svg{width:13px;height:13px}
+
+/* ====== HERO CARD ====== */
+.hero{padding:18px 18px 6px;perspective:1400px}
+.card3d{
+  position:relative;width:100%;aspect-ratio:1.72/1;transform-style:preserve-3d;
+  transition:transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.card3d.flipped{transform:rotateY(180deg)}
+.bcard{
+  position:absolute;inset:0;border-radius:22px;overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  color:#F7F3EA;
+  background:
+    radial-gradient(120% 140% at 100% 0%, #2E6B56 0%, transparent 46%),
+    radial-gradient(90% 100% at 0% 100%, #234E41 0%, transparent 55%),
+    linear-gradient(135deg, #142A23 0%, #0E1E19 100%);
+  box-shadow:0 24px 50px rgba(10,25,20,.42), inset 0 0 0 1px rgba(255,255,255,.08);
+  padding:20px 20px 17px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.bcard::before{
+  content:"";position:absolute;inset:9px;border:1px solid rgba(201,166,107,.32);border-radius:15px;pointer-events:none;
+}
+.bcard::after{
+  content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;
+  border:1px solid rgba(201,166,107,.25);pointer-events:none;
+}
+.bcard .top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.logo{display:flex;align-items:center;gap:8px}
+.logo .mark{width:31px;height:31px;border-radius:9px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-family:var(--latin);font-weight:700;font-size:18px;line-height:1}
+.logo .word{line-height:1.15}
+.logo .word b{display:block;font-family:var(--latin);font-size:16px;letter-spacing:.14em;font-weight:700;color:#F4EBD8}
+.logo .word span{font-size:8.5px;letter-spacing:.34em;color:var(--gold);display:block;margin-top:1px}
+.bcard .chip{font-size:9px;letter-spacing:.18em;color:var(--gold-light);border:1px solid rgba(201,166,107,.45);border-radius:99px;padding:4px 9px;white-space:nowrap}
+.bcard .mid{position:relative;z-index:1}
+.bcard .role{font-size:11px;letter-spacing:.14em;color:var(--gold-light);margin:0 0 3px}
+.bcard .name{font-family:var(--serif);font-weight:700;font-size:31px;letter-spacing:.1em;margin:0;line-height:1.15;color:#FBF7EF}
+.bcard .name small{font-family:var(--sans);font-weight:400;font-size:12px;letter-spacing:.04em;color:rgba(247,243,234,.75);margin-left:8px}
+.bcard .tagline{font-size:11px;color:rgba(247,243,234,.66);letter-spacing:.05em;margin:6px 0 0}
+.bcard .bottom{display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:1}
+.bcard .contact{display:flex;flex-direction:column;gap:4px;font-size:10.5px;color:rgba(247,243,234,.82);letter-spacing:.02em}
+.bcard .contact span{display:flex;align-items:center;gap:6px}
+.bcard .contact svg{width:11px;height:11px;stroke:var(--gold);fill:none;stroke-width:1.7;flex:none}
+.qr-box{
+  background:#fff;border-radius:11px;padding:6px;width:74px;flex:none;
+  box-shadow:0 8px 18px rgba(0,0,0,.28);
+}
+.qr-box svg{width:100%;height:auto;fill:#12231D}
+.bcard .flip-btn{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  width:26px;height:26px;border-radius:50%;border:1px solid rgba(201,166,107,.5);
+  background:rgba(10,25,20,.5);display:none;
+}
+/* back side */
+.bcard.back{transform:rotateY(180deg);padding:20px;justify-content:space-between}
+.bcard.back .back-head{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.bcard.back h3{font-family:var(--serif);font-size:15px;letter-spacing:.08em;margin:0;color:#F7EFDE;font-weight:600}
+.bcard.back .back-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;position:relative;z-index:1}
+.bcard.back .back-list li{font-size:10.5px;color:rgba(247,243,234,.85);display:flex;align-items:center;gap:6px;letter-spacing:.02em}
+.bcard.back .back-list li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold);flex:none}
+.bcard.back .back-foot{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.bcard.back .biz{font-size:9.5px;color:rgba(247,243,234,.62);line-height:1.7;letter-spacing:.01em}
+.bcard.back .biz b{color:rgba(247,243,234,.85);font-weight:500}
+.bcard.back .qr-box{width:66px}
+.card-controls{display:flex;justify-content:center;gap:8px;margin:10px 0 0}
+.card-controls button{
+  border:1px solid var(--line);background:var(--paper);border-radius:999px;
+  font-size:11.5px;padding:7px 14px;display:inline-flex;align-items:center;gap:5px;color:var(--text);font-weight:500;
+}
+.card-controls svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* ====== QUICK ACTIONS ====== */
+.quick{padding:16px 18px 6px}
+.quick-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.qitem{
+  display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:transparent;padding:4px 0;
+  font-size:10px;color:var(--muted);letter-spacing:.01em;
+}
+.qitem .ic{
+  width:44px;height:44px;border-radius:15px;display:grid;place-items:center;
+  background:var(--paper);border:1px solid var(--line);box-shadow:0 4px 12px rgba(18,35,29,.06);
+  transition:.2s;
+}
+.qitem:hover .ic{transform:translateY(-2px);border-color:var(--emerald);box-shadow:0 8px 16px rgba(18,35,29,.12)}
+.qitem .ic svg{width:20px;height:20px;stroke:var(--emerald);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.qitem.kakao .ic{background:#FEE500;border-color:#FEE500}
+.qitem.kakao .ic svg{stroke:#3B1E1E;fill:#3B1E1E;stroke:none}
+.cta-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.cta{
+  height:48px;border-radius:14px;border:1px solid var(--emerald);background:var(--emerald);
+  color:#fff;font-size:13px;font-weight:600;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;gap:7px;
+  box-shadow:0 8px 18px rgba(30,77,62,.25);
+}
+.cta svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cta.ghost{background:var(--paper);color:var(--emerald);box-shadow:none}
+.cta:active{transform:translateY(1px)}
+
+/* ====== SECTION ====== */
+.sec{padding:38px 20px 8px}
+.sec-head{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
+.sec-head .num{font-family:var(--latin);font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.08em}
+.sec-head h2{font-family:var(--serif);font-size:19px;font-weight:700;margin:0;letter-spacing:.02em;color:var(--ink)}
+.sec-head p{margin:0 0 0 auto;font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+
+.about{
+  background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 18px;
+  box-shadow:0 6px 20px rgba(18,35,29,.05);
+}
+.about p{margin:0 0 14px;font-size:13px;color:#3E4843;line-height:1.85}
+.about p b{color:var(--emerald);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:var(--cream);border-radius:12px;padding:10px 4px;text-align:center}
+.stats b{display:block;font-family:var(--latin);font-size:20px;line-height:1.15;color:var(--emerald);font-weight:700}
+.stats span{font-size:9.5px;color:var(--muted);letter-spacing:.02em}
+
+/* services */
+.srv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.srv{
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:15px 14px;
+  position:relative;overflow:hidden;
+}
+.srv .no{font-family:var(--latin);font-size:11px;color:var(--gold);font-weight:600;letter-spacing:.06em}
+.srv h3{font-size:13.5px;margin:2px 0 4px;font-weight:700;letter-spacing:.01em;color:var(--ink)}
+.srv p{font-size:10.5px;color:var(--muted);margin:0;line-height:1.65}
+.srv::after{content:"";position:absolute;right:-22px;bottom:-22px;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #EAF0EA, transparent 70%)}
+
+/* portfolio */
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pf button{
+  border:0;padding:0;border-radius:16px;overflow:hidden;position:relative;background:#E9E2D5;
+  aspect-ratio:1/1.02;display:block;width:100%;text-align:left;box-shadow:0 5px 16px rgba(18,35,29,.10);
+}
+.pf button svg{width:100%;height:100%;transition:transform .5s}
+.pf button:hover svg{transform:scale(1.05)}
+.pf .meta{
+  position:absolute;left:0;right:0;bottom:0;padding:26px 11px 9px;
+  background:linear-gradient(transparent, rgba(10,22,18,.72));color:#fff;
+}
+.pf .meta b{display:block;font-size:11.5px;font-weight:600;letter-spacing:.02em}
+.pf .meta span{font-size:9.5px;color:rgba(255,255,255,.72);letter-spacing:.02em}
+
+/* QR section */
+.qrsec{
+  margin:0 20px;border-radius:20px;padding:24px 20px 22px;text-align:center;color:#F7F3EA;
+  background:
+    radial-gradient(120% 120% at 100% 0%, #2A6350 0%, transparent 50%),
+    linear-gradient(140deg, #142A23, #0D1C18);
+  box-shadow:0 18px 40px rgba(10,25,20,.30);
+  position:relative;overflow:hidden;
+}
+.qrsec::before{content:"";position:absolute;inset:8px;border:1px solid rgba(201,166,107,.3);border-radius:14px;pointer-events:none}
+.qrsec .eyebrow{font-family:var(--latin);font-size:10.5px;letter-spacing:.34em;color:var(--gold);margin:0 0 6px}
+.qrsec h3{font-family:var(--serif);font-size:18px;letter-spacing:.04em;margin:0 0 16px;font-weight:600}
+.qrsec .big-qr{
+  width:168px;margin:0 auto 14px;background:#fff;border-radius:16px;padding:12px;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);
+}
+.qrsec .big-qr svg{width:100%;height:auto;fill:#12231D}
+.qrsec p{font-size:11.5px;color:rgba(247,243,234,.72);margin:0 0 14px;line-height:1.7}
+.qrsec .qr-btns{display:flex;gap:8px;justify-content:center}
+.qrsec .qr-btns button{
+  border:1px solid rgba(201,166,107,.55);background:rgba(255,255,255,.06);color:#F3E8D4;
+  border-radius:999px;padding:9px 16px;font-size:11.5px;font-weight:500;letter-spacing:.02em;
+}
+.qrsec .qr-btns button:hover{background:rgba(201,166,107,.18)}
+
+/* consult form */
+.form{
+  background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px;
+  box-shadow:0 6px 20px rgba(18,35,29,.05);
+}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:11.5px;font-weight:500;color:#47524D;margin-bottom:5px}
+.field label em{font-style:normal;color:#B4564A;margin-left:2px}
+.field input[type=text],.field input[type=tel],.field select,.field textarea{
+  width:100%;border:1px solid var(--line);border-radius:11px;background:#FBFAF6;padding:11px 12px;
+  font-size:13px;font-family:inherit;color:var(--text);outline:none;transition:.2s;appearance:none;
+}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237B8680' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:32px}
+.field textarea{min-height:70px;resize:vertical;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(30,77,62,.10);background:#fff}
+.field.err input,.field.err select{border-color:#C5564A;background:#FDF5F3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.agree{display:flex;gap:8px;align-items:flex-start;font-size:10.5px;color:var(--muted);line-height:1.6;margin:4px 0 12px;text-align:left}
+.agree input{margin-top:3px;accent-color:var(--emerald);width:15px;height:15px;flex:none}
+.form .submit{
+  width:100%;height:48px;border:0;border-radius:13px;background:var(--emerald);color:#fff;font-size:13.5px;font-weight:600;letter-spacing:.05em;
+  box-shadow:0 8px 18px rgba(30,77,62,.24);
+}
+.form .msg{font-size:11.5px;color:#B4564A;margin:8px 2px 0;min-height:17px;text-align:left}
+.recent{margin-top:16px}
+.recent h4{margin:0 0 8px;font-size:11.5px;color:var(--muted);font-weight:500;letter-spacing:.03em}
+.recent ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.recent li{
+  display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);
+  border-radius:11px;padding:9px 11px;font-size:11.5px;color:#3E4843;animation:pop .35s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.recent li .pill{font-size:9.5px;border-radius:99px;background:#EAF0EA;color:var(--emerald);padding:2px 7px;font-weight:600;flex:none}
+.recent li .who{font-weight:600;white-space:nowrap}
+.recent li .what{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent li .when{margin-left:auto;font-size:10px;color:var(--muted);flex:none}
+
+/* business info */
+.bizinfo{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 16px 12px}
+.bizinfo dl{display:grid;grid-template-columns:88px 1fr;margin:0;font-size:11.5px}
+.bizinfo dt{color:var(--muted);padding:6px 0;font-weight:400}
+.bizinfo dd{margin:0;padding:6px 0;color:#3E4843;border-bottom:1px solid #F2EEE4}
+.bizinfo dt{border-bottom:1px solid #F2EEE4}
+.bizinfo dl>:nth-last-child(-n+2){border-bottom:0}
+
+/* footer */
+.footer{margin-top:34px;background:var(--ink);color:#B9C4BE;text-align:center;padding:22px 18px 30px}
+.footer p{font-size:10px;margin:0 0 10px;line-height:1.7;letter-spacing:.01em}
+.footer a{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.08em;color:#EBD9B8;border:1px solid rgba(235,217,184,.32);padding:6px 14px;border-radius:99px}
+.footer a b{font-weight:600}
+
+/* sticky bottom */
+.bottom-bar{
+  position:fixed;z-index:40;bottom:16px;left:50%;transform:translateX(-50%) translateY(20px);
+  width:min(404px, calc(100% - 32px));display:flex;gap:8px;
+  opacity:0;pointer-events:none;transition:.35s;
+}
+.bottom-bar.show{opacity:1;pointer-events:auto;transform:translateX(-50%)}
+.bottom-bar a,.bottom-bar button{
+  flex:1;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:7px;
+  font-size:12.5px;font-weight:600;letter-spacing:.03em;border:1px solid rgba(18,35,29,.1);
+  box-shadow:0 12px 28px rgba(10,25,20,.28);
+}
+.bottom-bar .save{background:var(--paper);color:var(--emerald)}
+.bottom-bar .ask{background:var(--emerald);color:#fff}
+.bottom-bar svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* modal */
+.modal{
+  position:fixed;inset:0;z-index:70;background:rgba(8,18,15,.82);display:none;align-items:center;justify-content:center;padding:26px;
+  backdrop-filter:blur(4px);
+}
+.modal.open{display:flex}
+.modal .inner{background:#fff;border-radius:20px;padding:22px;text-align:center;max-width:300px;width:100%}
+.modal .inner svg{width:220px;height:220px;margin:0 auto 10px;fill:#12231D}
+.modal .inner p{font-size:12px;color:var(--muted);margin:0 0 14px;line-height:1.6}
+.modal .inner button{width:100%;height:44px;border-radius:12px;border:0;background:var(--emerald);color:#fff;font-size:13px;font-weight:600}
+
+/* toast */
+.toast{
+  position:fixed;z-index:90;left:50%;bottom:84px;transform:translate(-50%,12px);
+  background:rgba(18,35,29,.95);color:#F6F2EA;font-size:12px;padding:11px 18px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 26px rgba(0,0,0,.3);max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:360px){
+  .quick-grid{grid-template-columns:repeat(6,1fr);gap:3px}
+  .qitem .ic{width:40px;height:40px;border-radius:13px}
+  .bcard .name{font-size:27px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.no-anim *,.no-anim *::before,.no-anim *::after{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+
+<!-- QR symbol (URL: https://tjkgod.github.io/sseulmo/samples/namecard/) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="qrCode" viewBox="0 0 33 33" shape-rendering="crispEdges">
+    <rect width="33" height="33" fill="#fff"/>
+    <path d="M0,0h7v1h-7zM10,0h1v1h-1zM12,0h2v1h-2zM16,0h4v1h-4zM21,0h1v1h-1zM23,0h1v1h-1zM26,0h7v1h-7zM0,1h1v1h-1zM6,1h1v1h-1zM10,1h1v1h-1zM12,1h6v1h-6zM21,1h2v1h-2zM26,1h1v1h-1zM32,1h1v1h-1zM0,2h1v1h-1zM2,2h3v1h-3zM6,2h1v1h-1zM8,2h3v1h-3zM12,2h2v1h-2zM15,2h5v1h-5zM21,2h3v1h-3zM26,2h1v1h-1zM28,2h3v1h-3zM32,2h1v1h-1zM0,3h1v1h-1zM2,3h3v1h-3zM6,3h1v1h-1zM8,3h1v1h-1zM10,3h3v1h-3zM14,3h3v1h-3zM20,3h1v1h-1zM22,3h3v1h-3zM26,3h1v1h-1zM28,3h3v1h-3zM32,3h1v1h-1zM0,4h1v1h-1zM2,4h3v1h-3zM6,4h1v1h-1zM8,4h1v1h-1zM12,4h2v1h-2zM15,4h1v1h-1zM17,4h2v1h-2zM21,4h1v1h-1zM23,4h1v1h-1zM26,4h1v1h-1zM28,4h3v1h-3zM32,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM8,5h5v1h-5zM14,5h4v1h-4zM20,5h3v1h-3zM26,5h1v1h-1zM32,5h1v1h-1zM0,6h7v1h-7zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM24,6h1v1h-1zM26,6h7v1h-7zM8,7h2v1h-2zM12,7h1v1h-1zM15,7h1v1h-1zM18,7h1v1h-1zM21,7h1v1h-1zM0,8h1v1h-1zM2,8h5v1h-5zM9,8h1v1h-1zM13,8h5v1h-5zM23,8h2v1h-2zM26,8h5v1h-5zM0,9h4v1h-4zM7,9h1v1h-1zM16,9h1v1h-1zM18,9h4v1h-4zM23,9h1v1h-1zM26,9h2v1h-2zM29,9h4v1h-4zM1,10h1v1h-1zM3,10h1v1h-1zM5,10h2v1h-2zM8,10h2v1h-2zM11,10h1v1h-1zM15,10h2v1h-2zM18,10h1v1h-1zM20,10h1v1h-1zM25,10h1v1h-1zM28,10h1v1h-1zM30,10h2v1h-2zM1,11h1v1h-1zM4,11h1v1h-1zM7,11h1v1h-1zM10,11h3v1h-3zM14,11h3v1h-3zM20,11h4v1h-4zM25,11h1v1h-1zM28,11h5v1h-5zM2,12h2v1h-2zM6,12h1v1h-1zM9,12h3v1h-3zM15,12h1v1h-1zM18,12h1v1h-1zM22,12h1v1h-1zM24,12h2v1h-2zM27,12h3v1h-3zM31,12h2v1h-2zM0,13h3v1h-3zM5,13h1v1h-1zM7,13h1v1h-1zM9,13h1v1h-1zM11,13h1v1h-1zM14,13h4v1h-4zM20,13h1v1h-1zM23,13h1v1h-1zM25,13h2v1h-2zM30,13h3v1h-3zM0,14h2v1h-2zM6,14h3v1h-3zM10,14h2v1h-2zM13,14h2v1h-2zM18,14h2v1h-2zM22,14h1v1h-1zM25,14h3v1h-3zM29,14h1v1h-1zM31,14h1v1h-1zM5,15h1v1h-1zM8,15h2v1h-2zM16,15h1v1h-1zM19,15h3v1h-3zM24,15h3v1h-3zM28,15h3v1h-3zM1,16h1v1h-1zM3,16h2v1h-2zM6,16h1v1h-1zM9,16h3v1h-3zM14,16h1v1h-1zM17,16h1v1h-1zM19,16h2v1h-2zM22,16h1v1h-1zM24,16h2v1h-2zM27,16h2v1h-2zM32,16h1v1h-1zM2,17h2v1h-2zM5,17h1v1h-1zM7,17h1v1h-1zM11,17h2v1h-2zM16,17h6v1h-6zM23,17h1v1h-1zM25,17h3v1h-3zM29,17h2v1h-2zM32,17h1v1h-1zM5,18h5v1h-5zM12,18h1v1h-1zM14,18h4v1h-4zM21,18h1v1h-1zM27,18h2v1h-2zM30,18h1v1h-1zM5,19h1v1h-1zM7,19h2v1h-2zM10,19h2v1h-2zM13,19h1v1h-1zM17,19h2v1h-2zM21,19h12v1h-12zM1,20h1v1h-1zM4,20h3v1h-3zM8,20h2v1h-2zM11,20h1v1h-1zM14,20h3v1h-3zM19,20h1v1h-1zM22,20h3v1h-3zM27,20h3v1h-3zM31,20h2v1h-2zM0,21h1v1h-1zM3,21h3v1h-3zM7,21h1v1h-1zM9,21h2v1h-2zM15,21h1v1h-1zM17,21h2v1h-2zM21,21h3v1h-3zM26,21h1v1h-1zM30,21h1v1h-1zM32,21h1v1h-1zM0,22h1v1h-1zM3,22h1v1h-1zM6,22h4v1h-4zM12,22h1v1h-1zM14,22h4v1h-4zM20,22h1v1h-1zM22,22h1v1h-1zM24,22h2v1h-2zM27,22h1v1h-1zM29,22h3v1h-3zM0,23h1v1h-1zM2,23h1v1h-1zM4,23h1v1h-1zM7,23h2v1h-2zM10,23h1v1h-1zM14,23h2v1h-2zM19,23h5v1h-5zM27,23h1v1h-1zM29,23h2v1h-2zM32,23h1v1h-1zM0,24h1v1h-1zM2,24h1v1h-1zM4,24h3v1h-3zM11,24h3v1h-3zM15,24h5v1h-5zM22,24h7v1h-7zM8,25h1v1h-1zM10,25h3v1h-3zM16,25h1v1h-1zM18,25h4v1h-4zM24,25h1v1h-1zM28,25h1v1h-1zM30,25h1v1h-1zM32,25h1v1h-1zM0,26h7v1h-7zM9,26h2v1h-2zM12,26h2v1h-2zM15,26h2v1h-2zM18,26h1v1h-1zM23,26h2v1h-2zM26,26h1v1h-1zM28,26h1v1h-1zM30,26h2v1h-2zM0,27h1v1h-1zM6,27h1v1h-1zM8,27h7v1h-7zM20,27h2v1h-2zM23,27h2v1h-2zM28,27h4v1h-4zM0,28h1v1h-1zM2,28h3v1h-3zM6,28h1v1h-1zM8,28h1v1h-1zM11,28h2v1h-2zM15,28h1v1h-1zM18,28h1v1h-1zM22,28h1v1h-1zM24,28h6v1h-6zM31,28h2v1h-2zM0,29h1v1h-1zM2,29h3v1h-3zM6,29h1v1h-1zM8,29h2v1h-2zM12,29h1v1h-1zM15,29h3v1h-3zM19,29h1v1h-1zM25,29h1v1h-1zM28,29h2v1h-2zM31,29h2v1h-2zM0,30h1v1h-1zM2,30h3v1h-3zM6,30h1v1h-1zM8,30h1v1h-1zM10,30h5v1h-5zM17,30h1v1h-1zM21,30h1v1h-1zM26,30h2v1h-2zM29,30h2v1h-2zM0,31h1v1h-1zM6,31h1v1h-1zM9,31h1v1h-1zM11,31h4v1h-4zM16,31h1v1h-1zM20,31h3v1h-3zM25,31h2v1h-2zM28,31h3v1h-3zM0,32h7v1h-7zM8,32h1v1h-1zM11,32h1v1h-1zM16,32h2v1h-2zM20,32h1v1h-1zM22,32h6v1h-6zM29,32h1v1h-1zM31,32h1v1h-1z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="frame">
+
+  <!-- top bar -->
+  <header class="topbar">
+    <div class="brand"><span class="dot">D</span>다온 인테리어 · 모바일 명함</div>
+    <div class="actions">
+      <button type="button" id="topShare">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.9l7.6-4.5M8.2 13.1l7.6 4.5"/></svg>
+        공유
+      </button>
+    </div>
+  </header>
+
+  <!-- ====== 3D business card ====== -->
+  <section class="hero" aria-label="명함 앞면과 뒷면">
+    <div class="card3d" id="card3d">
+      <!-- FRONT -->
+      <div class="bcard front">
+        <div class="top">
+          <div class="logo">
+            <span class="mark">D</span>
+            <span class="word"><b>DAON</b><span>INTERIOR</span></span>
+          </div>
+          <span class="chip">DIGITAL CARD</span>
+        </div>
+        <div class="mid">
+          <p class="role">대표 · 실내건축</p>
+          <p class="name">김현우<small>Kim Hyunwoo</small></p>
+          <p class="tagline">공간의 첫인상을 설계합니다</p>
+        </div>
+        <div class="bottom">
+          <div class="contact">
+            <span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>010-2345-6789</span>
+            <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>hyunwoo@daon-interior.example</span>
+          </div>
+          <div class="qr-box" title="QR 스캔하면 이 명함 페이지가 열려요">
+            <svg><use href="#qrCode"/></svg>
+          </div>
+        </div>
+      </div>
+      <!-- BACK -->
+      <div class="bcard back">
+        <div class="back-head">
+          <div class="logo">
+            <span class="mark">D</span>
+            <span class="word"><b>DAON</b><span>INTERIOR</span></span>
+          </div>
+          <span class="chip">SCAN ME</span>
+        </div>
+        <div>
+          <h3>다온이 하는 일</h3>
+          <ul class="back-list">
+            <li>아파트·주택 리모델링</li>
+            <li>상업공간 인테리어</li>
+            <li>주방·욕실 부분 시공</li>
+            <li>3D 시안·공간 컨설팅</li>
+          </ul>
+        </div>
+        <div class="back-foot">
+          <div class="biz">
+            <b>다온 인테리어</b> · 대표 김현우<br>
+            광주광역시 북구 용봉로 00 (샘플)<br>
+            사업자등록번호 000-00-00000
+          </div>
+          <div class="qr-box"><svg><use href="#qrCode"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-controls">
+      <button type="button" id="flipBtn">
+        <svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>
+        명함 뒤집어 보기
+      </button>
+    </div>
+  </section>
+
+  <!-- ====== quick actions ====== -->
+  <section class="quick">
+    <div class="quick-grid">
+      <a class="qitem" href="tel:01023456789" aria-label="전화 걸기">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>전화
+      </a>
+      <a class="qitem" href="sms:01023456789" aria-label="문자 보내기">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.5A8 8 0 1121 12z"/></svg></span>문자
+      </a>
+      <a class="qitem" href="mailto:hyunwoo@daon-interior.example" aria-label="이메일 보내기">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>이메일
+      </a>
+      <button class="qitem kakao" type="button" data-demo="카카오톡 채널은 실제 제작 시 연결됩니다">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 4c-4.7 0-8.5 3-8.5 6.7 0 2.2 1.3 4.2 3.3 5.5l-.8 3 3.2-2c.9.2 1.8.3 2.8.3 4.7 0 8.5-3 8.5-6.8S16.7 4 12 4z" fill="currentColor"/></svg></span>카카오톡
+      </button>
+      <button class="qitem" type="button" data-demo="인스타그램은 실제 제작 시 연결됩니다">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></span>인스타
+      </button>
+      <button class="qitem" type="button" data-demo="오시는 길은 실제 제작 시 지도와 연결됩니다">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>오시는 길
+      </button>
+    </div>
+    <div class="cta-row">
+      <button class="cta" type="button" id="saveContact">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>연락처 저장
+      </button>
+      <button class="cta ghost" type="button" id="copyPhone">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="12" rx="2.5"/><path d="M6 15H5.5A1.5 1.5 0 014 13.5v-9A1.5 1.5 0 015.5 3h9A1.5 1.5 0 0116 4.5V5"/></svg>번호 복사
+      </button>
+    </div>
+  </section>
+
+  <!-- ====== about ====== -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="num">01</span>
+      <h2>소개</h2>
+      <p>ABOUT</p>
+    </div>
+    <div class="about">
+      <p>안녕하세요, <b>다온 인테리어 김현우</b>입니다.<br>보내주신 사진 한 장만으로도 예산과 생활 패턴에 맞는 현실적인 설계안을 제안드립니다. 상담부터 견적, 시공, 사후관리까지 <b>한 사람이 처음부터 끝까지</b> 책임지고 진행합니다.</p>
+      <div class="stats">
+        <div><b>12년</b><span>시공 경력</span></div>
+        <div><b>180+</b><span>누적 시공</span></div>
+        <div><b>0원</b><span>방문 상담</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== services ====== -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="num">02</span>
+      <h2>주요 서비스</h2>
+      <p>SERVICE</p>
+    </div>
+    <div class="srv-grid">
+      <div class="srv"><span class="no">01</span><h3>아파트 리모델링</h3><p>전체 리모델링부터 부분 공사까지, 예산에 맞춘 현실적인 설계</p></div>
+      <div class="srv"><span class="no">02</span><h3>상업공간 인테리어</h3><p>카페·식당·매장의 브랜드에 맞는 공간 기획과 시공</p></div>
+      <div class="srv"><span class="no">03</span><h3>주방·욕실 부분 시공</h3><p>필요한 공간만 빠르게, 생활에 불편이 없도록 깔끔하게</p></div>
+      <div class="srv"><span class="no">04</span><h3>3D 시안 · 컨설팅</h3><p>공사 전에 결과물을 미리 확인하고 예산을 정리합니다</p></div>
+    </div>
+  </section>
+
+  <!-- ====== portfolio ====== -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="num">03</span>
+      <h2>시공 사례</h2>
+      <p>PORTFOLIO</p>
+    </div>
+    <div class="pf">
+      <button type="button" data-demo="시공 사례 상세는 실제 제작 시 연결됩니다">
+        <svg viewBox="0 0 200 204" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="p1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E7D8"/><stop offset="1" stop-color="#D4BFA6"/></linearGradient></defs>
+          <rect width="200" height="204" fill="url(#p1)"/>
+          <rect x="24" y="112" width="152" height="52" rx="8" fill="#B58E6C"/>
+          <rect x="24" y="104" width="152" height="18" rx="8" fill="#E6D2BB"/>
+          <rect x="40" y="64" width="52" height="42" rx="4" fill="#8C6A52"/>
+          <rect x="46" y="70" width="40" height="30" rx="2" fill="#F7E9D6"/>
+          <rect x="112" y="74" width="48" height="30" rx="3" fill="#2E4A3F"/>
+          <circle cx="136" cy="100" r="18" fill="#6E8A67"/><rect x="131" y="112" width="10" height="22" fill="#C9A66B"/>
+        </svg>
+        <span class="meta"><b>아파트 34평 리모델링</b><span>광주 북구 · 2026. 09</span></span>
+      </button>
+      <button type="button" data-demo="시공 사례 상세는 실제 제작 시 연결됩니다">
+        <svg viewBox="0 0 200 204" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="p2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4EBE1"/><stop offset="1" stop-color="#B7C8B4"/></linearGradient></defs>
+          <rect width="200" height="204" fill="url(#p2)"/>
+          <rect x="0" y="138" width="200" height="66" fill="#6E5C4B"/>
+          <rect x="34" y="112" width="132" height="30" rx="5" fill="#F3EBDD"/>
+          <rect x="52" y="48" width="96" height="64" rx="6" fill="#243B33"/>
+          <text x="100" y="86" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#E9D3A8" letter-spacing="3">DAON</text>
+          <rect x="30" y="124" width="56" height="12" rx="5" fill="#C9A66B"/>
+        </svg>
+        <span class="meta"><b>카페 상업공간 시공</b><span>전남 순천 · 2026. 06</span></span>
+      </button>
+      <button type="button" data-demo="시공 사례 상세는 실제 제작 시 연결됩니다">
+        <svg viewBox="0 0 200 204" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="p3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ECE8E1"/><stop offset="1" stop-color="#C7D0CC"/></linearGradient></defs>
+          <rect width="200" height="204" fill="url(#p3)"/>
+          <rect x="0" y="150" width="200" height="54" fill="#8D9B95"/>
+          <rect x="30" y="52" width="140" height="98" rx="6" fill="#FAF8F3"/>
+          <rect x="44" y="66" width="52" height="70" rx="4" fill="#A9C3C4"/>
+          <rect x="112" y="66" width="44" height="26" rx="4" fill="#54726A"/>
+          <rect x="120" y="102" width="30" height="8" rx="4" fill="#C9A66B"/>
+          <circle cx="70" cy="138" r="16" fill="#E6D8C4"/>
+        </svg>
+        <span class="meta"><b>욕실·주방 부분 시공</b><span>광주 서구 · 2026. 03</span></span>
+      </button>
+      <button type="button" data-demo="시공 사례 상세는 실제 제작 시 연결됩니다">
+        <svg viewBox="0 0 200 204" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="p4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8DED3"/><stop offset="1" stop-color="#B99C86"/></linearGradient></defs>
+          <rect width="200" height="204" fill="url(#p4)"/>
+          <rect x="0" y="142" width="200" height="62" fill="#59463A"/>
+          <rect x="28" y="96" width="144" height="46" rx="10" fill="#F2E7D7"/>
+          <rect x="28" y="88" width="144" height="14" rx="7" fill="#D9C3A8"/>
+          <rect x="34" y="120" width="132" height="22" rx="4" fill="#B58E6C"/>
+          <rect x="86" y="36" width="28" height="16" rx="3" fill="#3A4F46"/>
+          <circle cx="80" cy="34" r="5" fill="#E8B98A"/><circle cx="120" cy="34" r="5" fill="#E8B98A"/>
+        </svg>
+        <span class="meta"><b>신혼집 주방 리모델링</b><span>광주 광산구 · 2025. 11</span></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ====== QR ====== -->
+  <section class="sec" style="padding-bottom:4px">
+    <div class="qrsec">
+      <p class="eyebrow">SCAN &amp; CONNECT</p>
+      <h3>QR 한 번으로 명함이 열려요</h3>
+      <div class="big-qr"><svg><use href="#qrCode"/></svg></div>
+      <p>휴대폰 카메라로 위 QR을 스캔하면<br>이 모바일 명함 페이지가 바로 열립니다.</p>
+      <div class="qr-btns">
+        <button type="button" id="qrSave">QR 이미지로 저장</button>
+        <button type="button" id="qrCopyLink">명함 링크 복사</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== consult form ====== -->
+  <section class="sec" id="consult">
+    <div class="sec-head">
+      <span class="num">04</span>
+      <h2>상담 신청</h2>
+      <p>CONTACT</p>
+    </div>
+    <form class="form" id="consultForm" novalidate>
+      <div class="two">
+        <div class="field" id="fName">
+          <label for="cName">성함 <em>*</em></label>
+          <input type="text" id="cName" name="name" placeholder="홍길동" maxlength="16" autocomplete="name">
+        </div>
+        <div class="field" id="fPhone">
+          <label for="cPhone">연락처 <em>*</em></label>
+          <input type="tel" id="cPhone" name="phone" placeholder="010-0000-0000" maxlength="16" autocomplete="tel">
+        </div>
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="cType">시공 유형</label>
+          <select id="cType" name="type">
+            <option>아파트 리모델링</option>
+            <option>상업공간 인테리어</option>
+            <option>주방·욕실 부분 시공</option>
+            <option>3D 시안·컨설팅</option>
+            <option>기타</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cBudget">예산</label>
+          <select id="cBudget" name="budget">
+            <option>500만 원 이하</option>
+            <option>500~1,000만 원</option>
+            <option>1,000~2,000만 원</option>
+            <option>2,000만 원 이상</option>
+            <option>아직 미정</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="cMsg">문의 내용 <span style="color:#7B8680;font-weight:400">(선택)</span></label>
+        <textarea id="cMsg" name="message" placeholder="시공 예정 지역, 평수, 원하시는 스타일을 적어 주세요" maxlength="200"></textarea>
+      </div>
+      <label class="agree"><input type="checkbox" id="cAgree"><span>상담을 위한 이름·연락처 수집에 동의합니다. (샘플에서는 저장되지 않아요)</span></label>
+      <p class="msg" id="cMsgError" role="alert"></p>
+      <button class="submit" type="submit">상담 신청하기</button>
+    </form>
+    <div class="recent">
+      <h4>최근 상담 접수 현황 <span style="opacity:.7">(샘플)</span></h4>
+      <ul id="recentList">
+        <li><span class="pill">아파트</span><span class="who">김*은</span><span class="what">34평 전체 리모델링 견적 문의</span><span class="when">오늘</span></li>
+        <li><span class="pill">주방</span><span class="who">이*호</span><span class="what">주방 교체 예산 상담</span><span class="when">어제</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ====== business info ====== -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="num">05</span>
+      <h2>사업자 정보</h2>
+      <p>INFO</p>
+    </div>
+    <div class="bizinfo">
+      <dl>
+        <dt>상호</dt><dd>다온 인테리어</dd>
+        <dt>대표</dt><dd>김현우</dd>
+        <dt>사업자등록번호</dt><dd>000-00-00000 (샘플)</dd>
+        <dt>주소</dt><dd>광주광역시 북구 용봉로 00 (샘플)</dd>
+        <dt>영업시간</dt><dd>평일 09:00 ~ 19:00 · 토요일 예약 상담</dd>
+        <dt>이메일</dt><dd>hyunwoo@daon-interior.example</dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>가상의 인물과 정보로 제작한 데모용 모바일 명함입니다.<br>실제 제작 시 대표님의 정보·로고·사진·QR 링크로 완성됩니다.</p>
+    <a href="https://kmong.com/@TJK%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4" target="_blank" rel="noopener">Sample by <b>TJK스튜디오</b></a>
+  </footer>
+</div>
+
+<!-- sticky bottom bar -->
+<div class="bottom-bar" id="bottomBar">
+  <button class="save" type="button" id="saveContact2">
+    <svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>연락처 저장
+  </button>
+  <a class="ask" href="#consult">
+    <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.5A8 8 0 1121 12z"/></svg>상담 신청하기
+  </a>
+</div>
+
+<!-- QR modal -->
+<div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-label="QR 크게 보기">
+  <div class="inner">
+    <svg><use href="#qrCode"/></svg>
+    <p>휴대폰 카메라로 스캔하면<br>이 명함 페이지가 열립니다.</p>
+    <button type="button" id="qrModalClose">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var CARD_URL = "https://tjkgod.github.io/sseulmo/samples/namecard/";
+  var PHONE = "010-2345-6789";
+  var PHONE_RAW = "01023456789";
+  var EMAIL = "hyunwoo@daon-interior.example";
+
+  var toastEl = document.getElementById("toast"), tTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(tTimer); tTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2400);
+  }
+  function copyText(text, label){
+    function done(){ toast((label || "내용") + "가 복사되었습니다"); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){ toast("복사가 어려우면 길게 눌러 선택해 주세요"); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* flip */
+  var card = document.getElementById("card3d");
+  var flipBtn = document.getElementById("flipBtn");
+  function flip(){
+    card.classList.toggle("flipped");
+    var back = card.classList.contains("flipped");
+    flipBtn.innerHTML = back
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>명함 앞면 보기'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>명함 뒤집어 보기';
+  }
+  flipBtn.addEventListener("click", flip);
+  card.addEventListener("click", function(e){
+    if(e.target.closest(".qr-box")){ e.stopPropagation(); openQr(); return; }
+    flip();
+  });
+
+  /* demo buttons */
+  document.querySelectorAll("[data-demo]").forEach(function(b){
+    b.addEventListener("click", function(){ toast(b.getAttribute("data-demo")); });
+  });
+
+  /* copy phone */
+  document.getElementById("copyPhone").addEventListener("click", function(){ copyText(PHONE, "전화번호"); });
+
+  /* QR modal */
+  var modal = document.getElementById("qrModal");
+  function openQr(){ modal.classList.add("open"); }
+  document.getElementById("qrModalClose").addEventListener("click", function(){ modal.classList.remove("open"); });
+  modal.addEventListener("click", function(e){ if(e.target === modal) modal.classList.remove("open"); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") modal.classList.remove("open"); });
+
+  /* QR save: build PNG from the inline QR path via canvas */
+  document.getElementById("qrSave").addEventListener("click", function(){
+    try{
+      var size = 660, n = 33, pad = 33, cell = Math.floor((size - pad*2) / n), full = cell*n + pad*2;
+      var cv = document.createElement("canvas"); cv.width = full; cv.height = full;
+      var ctx = cv.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,full,full);
+      ctx.fillStyle = "#12231D";
+      var path = document.querySelector("#qrCode path").getAttribute("d");
+      var re = /M(\d+),(\d+)h(\d+)v1h-(\d+)z/g, m;
+      while((m = re.exec(path))){
+        var x = +m[1], y = +m[2], w = +m[3];
+        ctx.fillRect(pad + x*cell, pad + y*cell, w*cell, cell);
+      }
+      var a = document.createElement("a");
+      a.href = cv.toDataURL("image/png");
+      a.download = "daon-namecard-qr.png";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      toast("QR 이미지를 저장했어요 (daon-namecard-qr.png)");
+    }catch(e){ toast("QR 저장을 지원하지 않는 브라우저예요"); }
+  });
+  document.getElementById("qrCopyLink").addEventListener("click", function(){ copyText(CARD_URL, "명함 링크"); });
+
+  /* vCard */
+  function saveVcard(){
+    var v = [
+      "BEGIN:VCARD","VERSION:3.0",
+      "N:김;현우;;;","FN:김현우 (다온 인테리어)",
+      "ORG:다온 인테리어","TITLE:대표 · 실내건축",
+      "TEL;TYPE=CELL:" + PHONE_RAW,
+      "EMAIL;TYPE=WORK:" + EMAIL,
+      "ADR;TYPE=WORK:;;광주광역시 북구 용봉로 00;광주;북구;61180;대한민국",
+      "URL:" + CARD_URL,
+      "NOTE:공간의 첫인상을 설계합니다. 모바일 명함(샘플)",
+      "END:VCARD"
+    ].join("\r\n");
+    try{
+      var blob = new Blob(["\ufeff" + v], {type:"text/vcard;charset=utf-8"});
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "김현우_다온인테리어.vcf";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 800);
+      toast("연락처 파일(.vcf)을 저장했어요. 열면 연락처에 추가됩니다.");
+    }catch(e){ toast("연락처 저장을 지원하지 않는 브라우저예요"); }
+  }
+  document.getElementById("saveContact").addEventListener("click", saveVcard);
+  document.getElementById("saveContact2").addEventListener("click", saveVcard);
+
+  /* share */
+  document.getElementById("topShare").addEventListener("click", function(){
+    var data = { title:"김현우 · 다온 인테리어 모바일 명함", text:"공간의 첫인상을 설계합니다.", url: CARD_URL };
+    if(navigator.share){ navigator.share(data).catch(function(){}); } else { copyText(CARD_URL, "명함 링크"); }
+  });
+
+  /* consult form */
+  var form = document.getElementById("consultForm");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = document.getElementById("cName").value.trim();
+    var phone = document.getElementById("cPhone").value.replace(/[^0-9]/g, "");
+    var agree = document.getElementById("cAgree").checked;
+    var errEl = document.getElementById("cMsgError");
+    document.getElementById("fName").classList.toggle("err", !name);
+    document.getElementById("fPhone").classList.toggle("err", phone.length < 9);
+    if(!name){ errEl.textContent = "성함을 입력해 주세요."; return; }
+    if(phone.length < 9){ errEl.textContent = "연락처를 정확히 입력해 주세요."; return; }
+    if(!agree){ errEl.textContent = "개인정보 수집 동의에 체크해 주세요."; return; }
+    errEl.textContent = "";
+    var type = document.getElementById("cType").value;
+    var shortType = type.split(" ")[0].replace("아파트","아파트").replace("상업공간","상업").replace("주방·욕실","부분").replace("3D","3D").replace("기타","기타");
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="pill"></span><span class="who"></span><span class="what"></span><span class="when">방금</span>';
+    li.querySelector(".pill").textContent = shortType;
+    li.querySelector(".who").textContent = name.charAt(0) + "*" + name.charAt(name.length-1);
+    li.querySelector(".what").textContent = document.getElementById("cMsg").value.trim() || (type + " 상담 요청");
+    var list = document.getElementById("recentList");
+    list.insertBefore(li, list.firstChild);
+    while(list.children.length > 4) list.removeChild(list.lastChild);
+    form.reset();
+    document.getElementById("fName").classList.remove("err");
+    document.getElementById("fPhone").classList.remove("err");
+    toast("상담 신청이 접수되었습니다. 빠르게 연락드릴게요!");
+  });
+
+  /* bottom bar show after scroll */
+  var bar = document.getElementById("bottomBar");
+  var hero = document.querySelector(".hero");
+  function onScroll(){
+    bar.classList.toggle("show", window.scrollY > hero.offsetHeight + 140);
+  }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>

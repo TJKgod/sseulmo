@@ -18,9 +18,12 @@ sseulmo-links/
 │   ├── frost-cover.jpg     # 차량용 자석 성에 방지 커버 대형 (원본 32503505.jpg)
 │   ├── snow-brush.jpg      # 차량용 360도 스노우 브러시 (원본 70596304.jpg)
 │   └── og.jpg              # 카카오톡/유튜브 공유 미리보기 (1200×630)
-├── samples/                # TJK스튜디오 웹페이지 외주 샘플 2종 (2026-12-23 제작)
+├── samples/                # TJK스튜디오 외주 샘플 5종 (2026-12-23 제작)
 │   ├── cafe/index.html      # 오후의 볕 (Afternoon Sun Coffee) — 카페·디저트숍 모바일 메뉴판 (크몽 #977102)
-│   └── portfolio/index.html # 김서연 · 1:1 필라테스 & 체형교정 스튜디오 — 1인 강사 소개 (크몽 #977170)
+│   ├── portfolio/index.html # 김서연 · 1:1 필라테스 & 체형교정 스튜디오 — 1인 강사 소개 (크몽 #977170)
+│   ├── wedding/index.html   # 김도윤 ♥ 이서연 — 모바일 청첩장 (D-day·달력·오시는 길·계좌 복사·참석 여부·방명록)
+│   ├── namecard/index.html  # 김현우 · 다온 인테리어 — 모바일 명함 + QR 링크페이지
+│   └── survey/index.html    # 구글 폼 설문 + 응답 시트 자동 집계 (조건부 분기·수식·차트)
 ├── .nojekyll
 └── README.md
 ```
@@ -29,7 +32,10 @@ sseulmo-links/
 
 - 카페·디저트숍 모바일 메뉴판 샘플: https://tjkgod.github.io/sseulmo/samples/cafe/
 - 1인 강사·프리랜서 소개 샘플: https://tjkgod.github.io/sseulmo/samples/portfolio/
-- 두 페이지 모두 단일 HTML 파일(CSS·JS·SVG 일러스트 인라인, 외부 이미지 없음)이며, 하단에 `Sample by TJK스튜디오` 배지(크몽 프로필 링크)가 붙는다.
+- 모바일 청첩장 샘플: https://tjkgod.github.io/sseulmo/samples/wedding/
+- 모바일 명함 + QR 링크페이지 샘플: https://tjkgod.github.io/sseulmo/samples/namecard/
+- 구글 폼 설문 + 응답 시트 자동 집계 샘플: https://tjkgod.github.io/sseulmo/samples/survey/
+- 다섯 페이지 모두 단일 HTML 파일(CSS·JS·SVG 일러스트 인라인)이며, 하단에 `Sample by TJK스튜디오` 배지(크몽 프로필 링크)가 붙는다. (cafe·portfolio·wedding·survey는 Google Fonts만 불러오고, namecard는 외부 요청 없음)
 
 ## 상품 번호 배지 · 실시간 검색 (2026-12-23)
 
