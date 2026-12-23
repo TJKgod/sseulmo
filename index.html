@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>쓸모연구소 | 일상을 편하게 만드는 생활·가전 꿀템</title>
+<meta name="description" content="쓸모연구소 링크 모음 — 지금 50% 반값 쿠폰으로 만나는 생활·가전 꿀템과 유튜브·블로그 바로가기.">
+<meta name="theme-color" content="#F7F3EE">
+<link rel="canonical" href="https://tjkgod.github.io/sseulmo/">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="쓸모연구소">
+<meta property="og:title" content="쓸모연구소 | 생활·가전 꿀템 모음">
+<meta property="og:description" content="일상을 편하게 만드는 생활·가전 꿀템 모음. 지금 50% 반값 쿠폰 진행 중!">
+<meta property="og:url" content="https://tjkgod.github.io/sseulmo/">
+<meta property="og:image" content="https://tjkgod.github.io/sseulmo/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#F7F3EE;
+  --surface:#FFFFFF;
+  --ink:#1E1B18;
+  --muted:#7C746B;
+  --accent:#C45D3A;
+  --accent-dark:#A84B2C;
+  --accent-soft:#F6E4DB;
+  --line:#EAE2D9;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  color:var(--ink);
+  background:var(--bg) radial-gradient(120% 46% at 50% 0%,#FBEDE4 0%,rgba(251,237,228,0) 100%) no-repeat;
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+}
+a{-webkit-tap-highlight-color:transparent}
+.wrap{max-width:480px;margin:0 auto;padding:30px 18px calc(34px + env(safe-area-inset-bottom))}
+
+/* ── Header ───────────────────────────── */
+.hero{text-align:center;padding:4px 0 24px}
+.logo{
+  display:block;width:74px;height:74px;margin:0 auto 14px;border-radius:22px;
+  box-shadow:0 10px 22px rgba(196,93,58,.26);object-fit:cover;
+}
+h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.2}
+.tagline{margin:7px 0 0;font-size:14px;color:var(--muted);letter-spacing:-.2px}
+.quick{display:flex;justify-content:center;gap:9px;margin-top:18px}
+.chip{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:42px;padding:0 18px;border-radius:999px;font-size:13.5px;font-weight:700;
+  text-decoration:none;letter-spacing:-.2px;transition:transform .12s ease;
+}
+.chip:active{transform:scale(.97)}
+.chip svg{width:15px;height:15px;flex:none}
+.chip--yt{background:var(--ink);color:#FFF9F2;box-shadow:0 6px 14px rgba(30,27,24,.16)}
+.chip--blog{background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 10px rgba(30,27,24,.04)}
+
+/* ── Section headings ─────────────────── */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px}
+.sec-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.4px;display:flex;align-items:center;gap:8px}
+.sec-head h2::before{content:"";width:6px;height:18px;border-radius:3px;background:var(--accent);display:inline-block}
+.sec-head .note{font-size:12px;font-weight:700;color:var(--accent-dark);background:var(--accent-soft);padding:4px 9px;border-radius:8px;letter-spacing:-.1px}
+
+/* ── Product cards ────────────────────── */
+.card{
+  background:var(--surface);border-radius:22px;padding:12px 12px 14px;margin-bottom:16px;
+  border:1px solid rgba(30,27,24,.04);
+  box-shadow:0 8px 22px rgba(30,27,24,.065);
+}
+.thumb{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1/1;background:#EFE9E1}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.badge{
+  position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:4px;
+  background:var(--accent);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:-.2px;
+  padding:6px 11px;border-radius:999px;box-shadow:0 4px 12px rgba(196,93,58,.4);
+}
+.badge::before{content:"";width:5px;height:5px;border-radius:50%;background:#FFE1D2}
+.body{padding:14px 4px 0}
+.body h3{margin:0 0 3px;font-size:17px;font-weight:800;letter-spacing:-.4px;line-height:1.32}
+.desc{margin:0 0 10px;font-size:13px;color:var(--muted);letter-spacing:-.1px}
+.pricerow{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+.price{font-size:24px;font-weight:800;color:var(--accent);letter-spacing:-.7px;line-height:1}
+.price small{font-size:15px;font-weight:700;margin-left:1px;letter-spacing:0}
+.price-note{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:-.1px}
+.cta{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  height:54px;border-radius:16px;background:var(--accent);color:#fff;
+  font-size:16px;font-weight:800;letter-spacing:-.2px;text-decoration:none;
+  box-shadow:0 7px 16px rgba(196,93,58,.28);
+  transition:transform .12s ease,background .12s ease;
+}
+.cta:active{transform:scale(.985);background:var(--accent-dark)}
+.cta span[aria-hidden]{font-weight:700;font-size:17px;line-height:1}
+
+/* ── Content links ────────────────────── */
+.content-links{margin-top:28px}
+.linkrow{
+  display:flex;align-items:center;gap:12px;min-height:74px;padding:13px 15px;
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-bottom:10px;
+  text-decoration:none;color:var(--ink);box-shadow:0 4px 12px rgba(30,27,24,.04);
+  transition:transform .12s ease;
+}
+.linkrow:active{transform:scale(.985)}
+.licon{
+  flex:none;width:46px;height:46px;border-radius:15px;background:#F3ECE4;
+  display:grid;place-items:center;font-size:21px;line-height:1;
+}
+.ltext{flex:1;min-width:0}
+.ltext strong{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.3px;line-height:1.3}
+.ltext em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);letter-spacing:-.1px;margin-top:1px}
+.chev{flex:none;color:#B8AFA5;font-size:22px;line-height:1;padding-left:2px}
+
+footer{margin-top:26px;text-align:center;font-size:11.5px;color:#A39A90;line-height:1.7;letter-spacing:-.1px}
+footer p{margin:0}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <img class="logo" src="assets/logo.png" width="192" height="192" alt="쓸모연구소 로고">
+    <h1>쓸모연구소</h1>
+    <p class="tagline">일상을 편하게 만드는 생활·가전 꿀템 모음</p>
+    <nav class="quick" aria-label="채널 바로가기">
+      <a class="chip chip--yt" href="https://www.youtube.com/@sseulmo_yeonguso" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 4.8 12 4.8 12 4.8s-7 0-8.9.6A3 3 0 0 0 1 7.5 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.5ZM9.8 15.3V8.7l5.7 3.3-5.7 3.3Z"/></svg>
+        유튜브
+      </a>
+      <a class="chip chip--blog" href="https://tjk-pick.tistory.com/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        블로그
+      </a>
+    </nav>
+  </header>
+
+  <section aria-labelledby="deal-title">
+    <div class="sec-head">
+      <h2 id="deal-title">지금 반값 특가</h2>
+      <span class="note">쿠팡 50% 쿠폰</span>
+    </div>
+
+    <!-- 상품 1 -->
+    <article class="card">
+      <div class="thumb">
+        <img src="assets/humidifier-v19.jpg" width="760" height="760" alt="볼케이노 불멍 가습기 V19 — 화산 불멍 무드등 가습기" fetchpriority="high" decoding="async">
+        <span class="badge">50% 반값 쿠폰</span>
+      </div>
+      <div class="body">
+        <h3>볼케이노 불멍 가습기 V19</h3>
+        <p class="desc">화산처럼 피어오르는 불멍 무드등 가습기</p>
+        <div class="pricerow">
+          <span class="price">28,400<small>원</small></span>
+          <span class="price-note">쿠폰 적용가</span>
+        </div>
+        <a class="cta" href="https://www.coupang.com/vp/products/9772182819?vendorItemId=96513187636" target="_blank" rel="noopener sponsored">
+          쿠팡에서 바로 보기 <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- 상품 2 -->
+    <article class="card">
+      <div class="thumb">
+        <img src="assets/frost-cover.jpg" width="700" height="700" alt="차량용 자석 성에 방지 커버 대형 — 앞유리에 자석으로 고정하는 성에 커버" loading="lazy" decoding="async">
+        <span class="badge">50% 반값 쿠폰</span>
+      </div>
+      <div class="body">
+        <h3>차량용 자석 성에 방지 커버 대형</h3>
+        <p class="desc">자석으로 착 붙여 아침 성에 걱정 끝</p>
+        <div class="pricerow">
+          <span class="price">14,500<small>원</small></span>
+          <span class="price-note">쿠폰 적용가</span>
+        </div>
+        <a class="cta" href="https://www.coupang.com/vp/products/9884069996?vendorItemId=96516053255" target="_blank" rel="noopener sponsored">
+          쿠팡에서 바로 보기 <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- 상품 3 -->
+    <article class="card">
+      <div class="thumb">
+        <img src="assets/snow-brush.jpg" width="760" height="760" alt="차량용 360도 스노우 브러시 — 눈 덮인 앞유리를 밀어내는 회전형 제설 브러시" loading="lazy" decoding="async">
+        <span class="badge">50% 반값 쿠폰</span>
+      </div>
+      <div class="body">
+        <h3>차량용 360도 스노우 브러시</h3>
+        <p class="desc">눈은 쓸고, 성에는 긁는 겨울 차량 필수템</p>
+        <div class="pricerow">
+          <span class="price">12,000<small>원</small></span>
+          <span class="price-note">쿠폰 적용가</span>
+        </div>
+        <a class="cta" href="https://www.coupang.com/vp/products/9876134646?vendorItemId=96513225510" target="_blank" rel="noopener sponsored">
+          쿠팡에서 바로 보기 <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
+  </section>
+
+  <section class="content-links" aria-labelledby="content-title">
+    <div class="sec-head">
+      <h2 id="content-title">쓸모연구소 콘텐츠</h2>
+    </div>
+    <a class="linkrow" href="https://tjk-pick.tistory.com/" target="_blank" rel="noopener">
+      <span class="licon" aria-hidden="true">📝</span>
+      <span class="ltext">
+        <strong>쓸모연구소 블로그</strong>
+        <em>솔직 비교 · 생활 꿀팁</em>
+      </span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+    <a class="linkrow" href="https://www.youtube.com/@sseulmo_yeonguso" target="_blank" rel="noopener">
+      <span class="licon" aria-hidden="true">📺</span>
+      <span class="ltext">
+        <strong>쓸모연구소 유튜브</strong>
+        <em>@sseulmo_yeonguso · 짧고 솔직한 꿀템 쇼츠</em>
+      </span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+  </section>
+
+  <footer>
+    <p>© 2026 쓸모연구소 · 일상을 편하게 만드는 꿀템 모음</p>
+    <p>상품 가격·쿠폰은 쿠팡 판매 상황에 따라 달라질 수 있어요.</p>
+  </footer>
+
+</main>
+</body>
+</html>
