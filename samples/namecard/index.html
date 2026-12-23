@@ -414,8 +414,8 @@ a{color:inherit;text-decoration:none}
   <!-- ====== quick actions ====== -->
   <section class="quick">
     <div class="quick-grid">
-      <a class="qitem" href="tel:01023456789" aria-label="전화 걸기">
-        <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>전화
+      <a class="qitem" href="tel:01023456789" aria-label="연락하기">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>연락
       </a>
       <a class="qitem" href="sms:01023456789" aria-label="문자 보내기">
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.5A8 8 0 1121 12z"/></svg></span>문자
@@ -704,7 +704,7 @@ a{color:inherit;text-decoration:none}
   });
 
   /* copy phone */
-  document.getElementById("copyPhone").addEventListener("click", function(){ copyText(PHONE, "전화번호"); });
+  document.getElementById("copyPhone").addEventListener("click", function(){ copyText(PHONE, "연락처 번호"); });
 
   /* QR modal */
   var modal = document.getElementById("qrModal");
@@ -756,7 +756,7 @@ a{color:inherit;text-decoration:none}
       a.download = "김현우_다온인테리어.vcf";
       document.body.appendChild(a); a.click();
       setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 800);
-      toast("연락처 파일(.vcf)을 저장했어요. 열면 연락처에 추가됩니다.");
+      toast("연락처 파일(.vcf)을 저장했어요. 열면 주소록에 추가됩니다.");
     }catch(e){ toast("연락처 저장을 지원하지 않는 브라우저예요"); }
   }
   document.getElementById("saveContact").addEventListener("click", saveVcard);
