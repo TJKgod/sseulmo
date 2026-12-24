@@ -16,6 +16,7 @@ sseulmo-links/
 │   ├── side-table.jpg     # 360도 회전 높이·각도 조절 사이드테이블 (원본 downloads/sourcing_hidden/64821911.jpg)
 │   ├── humidifier-v19.jpg  # 볼케이노 불멍 가습기 V19 (원본 downloads/sourcing/31411257.jpg)
 │   ├── sink-rack.jpg       # 싱크대 하부장 4단 정리대 (원본 티스토리_3호글_싱크대정리대_2026-12-23/01_싱크대하부장_4단정리대_실사.jpg)
+│   ├── wood-shelf.jpg      # 우드 철제 미니 2단 선반 (원본 쿠팡윙_등록_우드철제2단선반_2026-12-25/assets/52036717/01_main.jpg)
 │   ├── frost-cover.jpg     # 차량용 자석 성에 방지 커버 대형 (원본 32503505.jpg)
 │   ├── snow-brush.jpg      # 차량용 360도 스노우 브러시 (원본 70596304.jpg)
 │   └── og.jpg              # 카카오톡/유튜브 공유 미리보기 (1200×630)
@@ -60,8 +61,9 @@ sseulmo-links/
 | 1 | 360도 회전 높이·각도 조절 사이드테이블 | 22,900원 | https://www.coupang.com/vp/products/9884253840?itemId=29614395078&vendorItemId=96516712024 |
 | 2 | 볼케이노 불멍 가습기 V19 | 30,500원 | https://www.coupang.com/vp/products/9884206820?itemId=29614233472&vendorItemId=96513187636 |
 | 3 | 싱크대 하부장 4단 정리대 | 25,900원 | https://www.coupang.com/vp/products/9578797384?itemId=28592107427&vendorItemId=96516750185 |
-| 4 | 차량용 자석 성에 방지 커버 대형 | 18,000원 | https://www.coupang.com/vp/products/9884069996?itemId=29613747551&vendorItemId=96516053255 |
-| 5 | 차량용 360도 스노우 브러시 | 15,900원 | https://www.coupang.com/vp/products/9884337327?itemId=29614667197&vendorItemId=96513225510 |
+| 4 | 우드 철제 미니 2단 선반 | 49,950원 | https://www.coupang.com/vp/products/9885609473?vendorItemId=96520915924 |
+
+(2026-12-25 08:50 수정 — 4호 우드 철제 미니 2단 선반 추가)
 
 ## 콘텐츠 링크
 
