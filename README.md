@@ -18,6 +18,7 @@ sseulmo-links/
 │   ├── sink-rack.jpg       # 싱크대 하부장 4단 정리대 (원본 티스토리_3호글_싱크대정리대_2026-12-23/01_싱크대하부장_4단정리대_실사.jpg)
 │   ├── wood-shelf.jpg      # 우드 철제 미니 2단 선반 (원본 쿠팡윙_등록_우드철제2단선반_2026-12-25/assets/52036717/01_main.jpg)
 │   ├── slim-rack.jpg       # 이동식 슬림 수납선반 3·4단 (원본 쿠팡윙_등록_슬림수납선반_66326320_2026-12-26/assets/66326320/01_main.jpg)
+│   ├── trolley-side.jpg    # 투명 스틸 프레임 트롤리 협탁 2·3·4단 (원본 쿠팡윙_신상5종_2026-12-27/assets/60317499/opt_3dan.jpg)
 │   ├── frost-cover.jpg     # 차량용 자석 성에 방지 커버 대형 (원본 32503505.jpg)
 │   ├── snow-brush.jpg      # 차량용 360도 스노우 브러시 (원본 70596304.jpg)
 │   └── og.jpg              # 카카오톡/유튜브 공유 미리보기 (1200×630)
@@ -55,7 +56,7 @@ sseulmo-links/
 3. `git -C workspace/sseulmo-links add -A && git commit -m "상품 추가: ..." && git push`
    → 1분 내 GitHub Pages에 자동 반영.
 
-## 현재 등록 상품 (2026-12-27 08:40 기준)
+## 현재 등록 상품 (2026-12-28 08:50 기준)
 
 | 번호 | 상품 | 반값 판매가 | 쿠팡 링크 |
 |---|---|---|---|
@@ -64,8 +65,9 @@ sseulmo-links/
 | 3 | 싱크대 하부장 4단 정리대 | 25,900원 | https://www.coupang.com/vp/products/9578797384?itemId=28592107427&vendorItemId=96516750185 |
 | 4 | 우드 철제 미니 2단 선반 | 49,950원 | https://www.coupang.com/vp/products/9885609473?vendorItemId=96520915924 |
 | 5 | 이동식 슬림 수납선반 3·4단 | 39,900원 | https://www.coupang.com/vp/products/9886344922?vendorItemId=96523202927 |
+| 6 | 투명 스틸 프레임 트롤리 협탁 2·3·4단 | 30,000원 | https://www.coupang.com/vp/products/9887001164?itemId=29623839023&vendorItemId=96525270105 |
 
-(2026-12-27 08:40 수정 — 쓸모연구소 5호 상품 5번 추가)
+(2026-12-28 08:50 수정 — 쓸모연구소 6호 상품 6번 추가)
 
 ## 콘텐츠 링크
 
