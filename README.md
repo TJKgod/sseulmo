@@ -20,6 +20,7 @@ sseulmo-links/
 │   ├── slim-rack.jpg       # 이동식 슬림 수납선반 3·4단 (원본 쿠팡윙_등록_슬림수납선반_66326320_2026-12-26/assets/66326320/01_main.jpg)
 │   ├── trolley-side.jpg    # 투명 스틸 프레임 트롤리 협탁 2·3·4단 (원본 쿠팡윙_신상5종_2026-12-27/assets/60317499/opt_3dan.jpg)
 │   ├── cart7.jpg           # 접이식 장바구니 쇼핑카트 (원본 쿠팡윙_신상5종_2026-12-28/assets/27093201/opt_black.jpg)
+│   ├── corner-shelf.jpg    # 주방 코너받침대 화이트 17×30×5cm (원본 쿠팡윙_신상5종_2026-12-27/assets/18411249/01_main.jpg → 760×760)
 │   ├── frost-cover.jpg     # 차량용 자석 성에 방지 커버 대형 (원본 32503505.jpg)
 │   ├── snow-brush.jpg      # 차량용 360도 스노우 브러시 (원본 70596304.jpg)
 │   └── og.jpg              # 카카오톡/유튜브 공유 미리보기 (1200×630)
@@ -68,8 +69,9 @@ sseulmo-links/
 | 5 | 이동식 슬림 수납선반 3·4단 | 39,900원 | https://www.coupang.com/vp/products/9886344922?vendorItemId=96523202927 |
 | 6 | 투명 스틸 프레임 트롤리 협탁 2·3·4단 | 30,000원 | https://www.coupang.com/vp/products/9887001164?itemId=29623839023&vendorItemId=96525270105 |
 | 7 | 접이식 장바구니 쇼핑카트 | 30,000원 | https://www.coupang.com/vp/products/9887772944?vendorItemId=96527263204 |
+| 8 | 주방 코너받침대 화이트 (17×30×5cm) | 17,050원 | https://www.coupang.com/vp/products/9887023915?vendorItemId=96525343466 |
 
-(2026-12-29 08:50 수정 — 쓸모연구소 7호 상품 7번 추가)
+(2026-12-29 16:5x 수정 — 쓸모연구소 8호 상품 8번 추가)
 
 ## 콘텐츠 링크
 
