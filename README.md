@@ -21,6 +21,7 @@ sseulmo-links/
 │   ├── trolley-side.jpg    # 투명 스틸 프레임 트롤리 협탁 2·3·4단 (원본 쿠팡윙_신상5종_2026-12-27/assets/60317499/opt_3dan.jpg)
 │   ├── cart7.jpg           # 접이식 장바구니 쇼핑카트 (원본 쿠팡윙_신상5종_2026-12-28/assets/27093201/opt_black.jpg)
 │   ├── corner-shelf.jpg    # 주방 코너받침대 화이트 17×30×5cm (원본 쿠팡윙_신상5종_2026-12-27/assets/18411249/01_main.jpg → 760×760)
+│   ├── mini-corner.jpg     # 조립식 미니 코너장 오트밀 (원본 workspace/쓸모연구소_9호_배포_2026-12-30/thumb_9.jpg → 760×760)
 │   ├── frost-cover.jpg     # 차량용 자석 성에 방지 커버 대형 (원본 32503505.jpg)
 │   ├── snow-brush.jpg      # 차량용 360도 스노우 브러시 (원본 70596304.jpg)
 │   └── og.jpg              # 카카오톡/유튜브 공유 미리보기 (1200×630)
@@ -58,7 +59,7 @@ sseulmo-links/
 3. `git -C workspace/sseulmo-links add -A && git commit -m "상품 추가: ..." && git push`
    → 1분 내 GitHub Pages에 자동 반영.
 
-## 현재 등록 상품 (2026-12-29 08:50 기준)
+## 현재 등록 상품 (2026-12-30 13:20 기준)
 
 | 번호 | 상품 | 반값 판매가 | 쿠팡 링크 |
 |---|---|---|---|
@@ -70,8 +71,9 @@ sseulmo-links/
 | 6 | 투명 스틸 프레임 트롤리 협탁 2·3·4단 | 30,000원 | https://www.coupang.com/vp/products/9887001164?itemId=29623839023&vendorItemId=96525270105 |
 | 7 | 접이식 장바구니 쇼핑카트 | 30,000원 | https://www.coupang.com/vp/products/9887772944?vendorItemId=96527263204 |
 | 8 | 주방 코너받침대 화이트 (17×30×5cm) | 17,050원 | https://www.coupang.com/vp/products/9887023915?vendorItemId=96525343466 |
+| 9 | 조립식 미니 코너장 오트밀 | 30,000원 | https://www.coupang.com/vp/products/9887016860?itemId=29623897497&vendorItemId=96525323861 |
 
-(2026-12-29 16:5x 수정 — 쓸모연구소 8호 상품 8번 추가)
+(2026-12-30 13:20 수정 — 쓸모연구소 9호 상품 9번 추가; 9번 옵션 5종: 사각 2단 96525323862 · 사각 3단 96525323860 · 사각 4단 96525323861 · 삼각 3단 96525323863 · 삼각 4단 96525323864)
 
 ## 콘텐츠 링크
 
